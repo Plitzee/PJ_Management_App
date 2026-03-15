@@ -1,0 +1,457 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Typography - Be Vietnam Pro for excellent Vietnamese support */
+  --font-size: 16px;
+  --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  
+  /* Mixed Illustration Theme - Softer Pastel Colors */
+  --background: #FAFBFC;
+  --foreground: #2D3748;
+  --card: #FFFFFF;
+  --card-foreground: #2D3748;
+  --popover: #FFFFFF;
+  --popover-foreground: #2D3748;
+  
+  /* Primary - Soft Coral */
+  --primary: #FF9999;
+  --primary-foreground: #2D3748;
+  
+  /* Secondary - Soft Yellow */
+  --secondary: #FFE999;
+  --secondary-foreground: #2D3748;
+  
+  /* Muted */
+  --muted: #F7FAFC;
+  --muted-foreground: #718096;
+  
+  /* Accent - Soft Pink */
+  --accent: #FFB3D9;
+  --accent-foreground: #2D3748;
+  
+  /* Destructive - Soft Red */
+  --destructive: #FC8181;
+  --destructive-foreground: #FFFFFF;
+  
+  /* Success - Soft Green */
+  --success: #9AE6B4;
+  --success-foreground: #2D3748;
+  
+  /* Warning - Soft Orange */
+  --warning: #FBD38D;
+  --warning-foreground: #2D3748;
+  
+  /* Info - Soft Blue */
+  --info: #90CDF4;
+  --info-foreground: #2D3748;
+  
+  /* Purple - Soft Purple */
+  --purple: #D6BCFA;
+  --purple-foreground: #2D3748;
+  
+  /* Teal - Soft Teal */
+  --teal: #81E6D9;
+  --teal-foreground: #2D3748;
+  
+  /* Borders & Inputs - Softer borders */
+  --border: #2D3748;
+  --input: #CBD5E0;
+  --input-background: #FFFFFF;
+  --switch-background: #E2E8F0;
+  
+  /* Font weights */
+  --font-weight-black: 900;
+  --font-weight-extrabold: 800;
+  --font-weight-bold: 700;
+  --font-weight-semibold: 600;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  
+  /* Ring */
+  --ring: #FF9999;
+  
+  /* Charts - Pastel colors */
+  --chart-1: #FF9999;
+  --chart-2: #FFE999;
+  --chart-3: #FFB3D9;
+  --chart-4: #D6BCFA;
+  --chart-5: #81E6D9;
+  
+  /* Radius - More rounded for playful look */
+  --radius: 1rem;
+  
+  /* Sidebar - Soft styling */
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #2D3748;
+  --sidebar-primary: #FF9999;
+  --sidebar-primary-foreground: #2D3748;
+  --sidebar-accent: #FFF5F7;
+  --sidebar-accent-foreground: #FF9999;
+  --sidebar-border: #E2E8F0;
+  --sidebar-ring: #FF9999;
+}
+
+.dark {
+  /* Dark mode with softer colors */
+  --background: #1A202C;
+  --foreground: #E2E8F0;
+  --card: #2D3748;
+  --card-foreground: #E2E8F0;
+  --popover: #2D3748;
+  --popover-foreground: #E2E8F0;
+  
+  --primary: #FEB2B2;
+  --primary-foreground: #1A202C;
+  
+  --secondary: #FAF089;
+  --secondary-foreground: #1A202C;
+  
+  --muted: #2D3748;
+  --muted-foreground: #A0AEC0;
+  
+  --accent: #FBB6CE;
+  --accent-foreground: #1A202C;
+  
+  --destructive: #FC8181;
+  --destructive-foreground: #1A202C;
+  
+  --success: #9AE6B4;
+  --success-foreground: #1A202C;
+  
+  --warning: #FBD38D;
+  --warning-foreground: #1A202C;
+  
+  --info: #90CDF4;
+  --info-foreground: #1A202C;
+  
+  --purple: #D6BCFA;
+  --purple-foreground: #1A202C;
+  
+  --teal: #81E6D9;
+  --teal-foreground: #1A202C;
+  
+  --border: #4A5568;
+  --input: #4A5568;
+  --input-background: #2D3748;
+  --switch-background: #2D3748;
+  
+  --sidebar: #2D3748;
+  --sidebar-foreground: #E2E8F0;
+  --sidebar-primary: #FEB2B2;
+  --sidebar-accent: rgba(254, 178, 178, 0.15);
+  --sidebar-border: #4A5568;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-purple: var(--purple);
+  --color-purple-foreground: var(--purple-foreground);
+  --color-teal: var(--teal);
+  --color-teal-foreground: var(--teal-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    font-weight: var(--font-weight-medium);
+    overflow-x: hidden;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /**
+  * Default typography styles for HTML elements (h1-h4, p, label, button, input).
+  * These are in @layer base, so Tailwind utility classes (like text-sm, text-lg) automatically override them.
+  */
+
+  html {
+    font-size: var(--font-size);
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-black);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-extrabold);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.4;
+  }
+
+  h4 {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.5;
+  }
+
+  label {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.5;
+  }
+
+  button {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.5;
+  }
+
+  input, textarea, select {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+}
+
+/* Mixed Illustration utilities - Playful & Bold */
+@layer utilities {
+  /* Bold borders - signature of the style */
+  .border-bold {
+    border-width: 3px;
+    border-style: solid;
+    border-color: var(--border);
+  }
+  
+  .border-extra-bold {
+    border-width: 4px;
+    border-style: solid;
+    border-color: var(--border);
+  }
+  
+  /* Playful shadows with offset */
+  .shadow-playful {
+    box-shadow: 6px 6px 0px 0px var(--border);
+  }
+  
+  .shadow-playful-sm {
+    box-shadow: 4px 4px 0px 0px var(--border);
+  }
+  
+  .shadow-playful-lg {
+    box-shadow: 8px 8px 0px 0px var(--border);
+  }
+  
+  .shadow-playful-xl {
+    box-shadow: 12px 12px 0px 0px var(--border);
+  }
+  
+  /* Neon glow for dark mode */
+  .glow-primary {
+    box-shadow: 0 0 20px rgba(255, 127, 110, 0.6), 0 0 40px rgba(255, 127, 110, 0.3);
+  }
+  
+  .glow-secondary {
+    box-shadow: 0 0 20px rgba(255, 235, 59, 0.6), 0 0 40px rgba(255, 235, 59, 0.3);
+  }
+  
+  .glow-accent {
+    box-shadow: 0 0 20px rgba(236, 72, 153, 0.6), 0 0 40px rgba(236, 72, 153, 0.3);
+  }
+  
+  /* Colorful gradient backgrounds */
+  .gradient-coral {
+    background: linear-gradient(135deg, #FF7F6E 0%, #FF9B8A 100%);
+  }
+  
+  .gradient-sunshine {
+    background: linear-gradient(135deg, #FFEB3B 0%, #FDD835 100%);
+  }
+  
+  .gradient-pink {
+    background: linear-gradient(135deg, #EC4899 0%, #F472B6 100%);
+  }
+  
+  .gradient-purple {
+    background: linear-gradient(135deg, #A855F7 0%, #C084FC 100%);
+  }
+  
+  .gradient-teal {
+    background: linear-gradient(135deg, #14B8A6 0%, #2DD4BF 100%);
+  }
+  
+  .gradient-blue {
+    background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);
+  }
+  
+  .gradient-green {
+    background: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+  }
+  
+  .gradient-orange {
+    background: linear-gradient(135deg, #F97316 0%, #FB923C 100%);
+  }
+  
+  .gradient-rainbow {
+    background: linear-gradient(135deg, #FF7F6E 0%, #FFEB3B 25%, #EC4899 50%, #A855F7 75%, #14B8A6 100%);
+  }
+  
+  /* Sticker/badge style */
+  .sticker {
+    border: 3px solid var(--border);
+    border-radius: 20px;
+    padding: 8px 16px;
+    background: var(--card);
+    box-shadow: 4px 4px 0px 0px var(--border);
+    font-weight: 700;
+    display: inline-block;
+    transform: rotate(-2deg);
+    transition: transform 0.2s ease;
+  }
+  
+  .sticker:hover {
+    transform: rotate(0deg) scale(1.05);
+  }
+  
+  /* Sparkle decorations */
+  .sparkle::before {
+    content: "✨";
+    position: absolute;
+    font-size: 1.2em;
+    animation: sparkle 2s ease-in-out infinite;
+  }
+  
+  @keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0.8) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+  }
+  
+  /* Doodle underline */
+  .doodle-underline {
+    position: relative;
+    display: inline-block;
+  }
+  
+  .doodle-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 3px;
+    background: currentColor;
+    border-radius: 2px;
+  }
+  
+  /* Wobble animation for playful elements */
+  .wobble {
+    animation: wobble 3s ease-in-out infinite;
+  }
+  
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+  }
+  
+  /* Float animation */
+  .float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  
+  /* Pulse animation */
+  .pulse-slow {
+    animation: pulse-slow 3s ease-in-out infinite;
+  }
+  
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --font-size: 15px;
+  }
+
+  .border-bold {
+    border-width: 2px;
+  }
+
+  .shadow-playful {
+    box-shadow: 4px 4px 0px 0px var(--border);
+  }
+
+  .shadow-playful-sm {
+    box-shadow: 2px 2px 0px 0px var(--border);
+  }
+
+  .shadow-playful-lg {
+    box-shadow: 5px 5px 0px 0px var(--border);
+  }
+
+  .shadow-playful-xl {
+    box-shadow: 7px 7px 0px 0px var(--border);
+  }
+
+  .sticker {
+    border-width: 2px;
+    box-shadow: 2px 2px 0px 0px var(--border);
+    padding: 6px 12px;
+  }
+}
