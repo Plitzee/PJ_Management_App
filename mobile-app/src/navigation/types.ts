@@ -13,6 +13,9 @@ export type MainTabParamList = {
 export type RootStackParamList = {
   MainTabs: undefined;
   Detail: { taskId: string };
+  ProjectDetail: {
+    projectId: string;
+  };
   Feature: {
     feature:
       | 'communication'

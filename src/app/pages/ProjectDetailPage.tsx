@@ -84,17 +84,17 @@ interface Block {
 }
 
 const statusConfig: Record<TaskStatus, { label: string; color: string; bg: string; border: string; dot: string; icon: React.ElementType }> = {
-  todo: { label: "Chưa làm", color: "text-gray-600", bg: "bg-gray-100", border: "border-gray-300", dot: "bg-gray-400", icon: Circle },
-  inprogress: { label: "Đang làm", color: "text-blue-700", bg: "bg-blue-100", border: "border-blue-300", dot: "bg-blue-500", icon: Loader },
-  review: { label: "Review", color: "text-purple-700", bg: "bg-purple-100", border: "border-purple-300", dot: "bg-purple-500", icon: Eye },
-  done: { label: "Hoàn thành", color: "text-green-700", bg: "bg-green-100", border: "border-green-300", dot: "bg-green-500", icon: CheckCircle2 },
+  todo: { label: "Chưa làm", color: "text-muted-foreground", bg: "bg-muted", border: "border-border", dot: "bg-muted-foreground", icon: Circle },
+  inprogress: { label: "Đang làm", color: "text-info", bg: "bg-info/15", border: "border-info/30", dot: "bg-info", icon: Loader },
+  review: { label: "Review", color: "text-purple", bg: "bg-purple/15", border: "border-purple/30", dot: "bg-purple", icon: Eye },
+  done: { label: "Hoàn thành", color: "text-success", bg: "bg-success/15", border: "border-success/30", dot: "bg-success", icon: CheckCircle2 },
 };
 
 const priorityConfig: Record<TaskPriority, { label: string; color: string; bg: string; icon: string }> = {
-  low: { label: "Thấp", color: "text-gray-500", bg: "bg-gray-100", icon: "↓" },
-  medium: { label: "Trung bình", color: "text-yellow-600", bg: "bg-yellow-100", icon: "→" },
-  high: { label: "Cao", color: "text-red-600", bg: "bg-red-100", icon: "↑" },
-  urgent: { label: "Khẩn cấp", color: "text-red-700", bg: "bg-red-200", icon: "🔥" },
+  low: { label: "Thấp", color: "text-muted-foreground", bg: "bg-muted", icon: "↓" },
+  medium: { label: "Trung bình", color: "text-warning", bg: "bg-warning/15", icon: "→" },
+  high: { label: "Cao", color: "text-destructive", bg: "bg-destructive/15", icon: "↑" },
+  urgent: { label: "Khẩn cấp", color: "text-destructive", bg: "bg-destructive/20", icon: "🔥" },
 };
 
 const COLUMNS: TaskStatus[] = ["todo", "inprogress", "review", "done"];
@@ -147,7 +147,7 @@ function CreateTaskInline({ projectId, onClose }: CreateTaskInlineProps) {
       initial={{ opacity: 0, height: 0 }}
       animate={{ opacity: 1, height: "auto" }}
       exit={{ opacity: 0, height: 0 }}
-      className="bg-white border-2 border-teal-300 rounded-xl p-4 shadow-sm overflow-hidden"
+      className="bg-card border border-primary/30 rounded-xl p-4 shadow-playful-sm overflow-hidden"
     >
       <div className="space-y-3">
         <input
@@ -156,13 +156,13 @@ function CreateTaskInline({ projectId, onClose }: CreateTaskInlineProps) {
           placeholder="Tên công việc..."
           value={form.title}
           onChange={(e) => setForm({ ...form, title: e.target.value })}
-          className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-teal-500 outline-none"
+          className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none bg-input-background text-foreground"
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <select
             value={form.assigneeId}
             onChange={(e) => setForm({ ...form, assigneeId: e.target.value })}
-            className="px-3 py-2 border border-gray-200 rounded-lg text-sm bg-white focus:ring-2 focus:ring-teal-500 outline-none"
+            className="px-3 py-2 border border-border rounded-lg text-sm bg-input-background focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none text-foreground"
           >
             <option value="">Người thực hiện...</option>
             {members.map((u) => (
@@ -172,7 +172,7 @@ function CreateTaskInline({ projectId, onClose }: CreateTaskInlineProps) {
           <select
             value={form.priority}
             onChange={(e) => setForm({ ...form, priority: e.target.value as TaskPriority })}
-            className="px-3 py-2 border border-gray-200 rounded-lg text-sm bg-white focus:ring-2 focus:ring-teal-500 outline-none"
+            className="px-3 py-2 border border-border rounded-lg text-sm bg-input-background focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none text-foreground"
           >
             {(Object.keys(priorityConfig) as TaskPriority[]).map((p) => (
               <option key={p} value={p}>{priorityConfig[p].icon} {priorityConfig[p].label}</option>
@@ -181,7 +181,7 @@ function CreateTaskInline({ projectId, onClose }: CreateTaskInlineProps) {
           <select
             value={form.status}
             onChange={(e) => setForm({ ...form, status: e.target.value as TaskStatus })}
-            className="px-3 py-2 border border-gray-200 rounded-lg text-sm bg-white focus:ring-2 focus:ring-teal-500 outline-none"
+            className="px-3 py-2 border border-border rounded-lg text-sm bg-input-background focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none text-foreground"
           >
             {COLUMNS.map((s) => (
               <option key={s} value={s}>{statusConfig[s].label}</option>
@@ -192,17 +192,17 @@ function CreateTaskInline({ projectId, onClose }: CreateTaskInlineProps) {
             value={form.dueDate}
             onChange={(e) => setForm({ ...form, dueDate: e.target.value })}
             placeholder="Deadline..."
-            className="px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-teal-500 outline-none"
+            className="px-3 py-2 border border-border rounded-lg text-sm focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none bg-input-background text-foreground"
           />
         </div>
         <div className="flex justify-end gap-2">
-          <button onClick={onClose} className="px-4 py-1.5 border border-gray-200 rounded-lg text-sm text-gray-600 hover:bg-gray-50">
+          <button onClick={onClose} className="px-4 py-1.5 border border-border rounded-lg text-sm text-muted-foreground hover:bg-muted">
             Huỷ
           </button>
           <button
             onClick={handleCreate}
             disabled={!form.title || !form.assigneeId || !form.dueDate}
-            className="px-4 py-1.5 bg-gradient-to-r from-teal-500 to-blue-600 text-white rounded-lg text-sm font-medium disabled:opacity-50 flex items-center gap-1.5"
+            className="px-4 py-1.5 gradient-blue text-white rounded-lg text-sm font-medium disabled:opacity-50 flex items-center gap-1.5 border-bold"
           >
             <Plus className="w-3.5 h-3.5" />
             Tạo
@@ -241,7 +241,7 @@ function TaskDetailPanel({ task, projectColor, onClose }: TaskDetailPanelProps) 
         animate={{ x: 0 }}
         exit={{ x: "100%" }}
         transition={{ type: "spring", damping: 30, stiffness: 300 }}
-        className="h-[85vh] md:h-full w-full max-w-lg bg-white shadow-2xl overflow-y-auto rounded-t-2xl md:rounded-none"
+        className="h-[85vh] md:h-full w-full max-w-lg bg-card shadow-playful-lg overflow-y-auto rounded-t-2xl md:rounded-none border-l border-border"
         onClick={(e) => e.stopPropagation()}
       >
         <div className={`p-5 bg-gradient-to-r ${projectColor} text-white sticky top-0`}>
@@ -262,12 +262,12 @@ function TaskDetailPanel({ task, projectColor, onClose }: TaskDetailPanelProps) 
         <div className="p-5 space-y-5">
           {/* Status */}
           <div>
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Trạng thái</p>
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Trạng thái</p>
             <div className="flex gap-2 flex-wrap">
               {COLUMNS.map((s) => (
                 <button key={s} onClick={() => updateTaskStatus(task.id, s)}
                   className={`px-3 py-1.5 rounded-full text-xs font-semibold border-2 transition-all flex items-center gap-1.5 ${
-                    task.status === s ? `${statusConfig[s].bg} ${statusConfig[s].color} ${statusConfig[s].border}` : "bg-gray-50 text-gray-400 border-gray-200 hover:border-gray-300"
+                    task.status === s ? `${statusConfig[s].bg} ${statusConfig[s].color} ${statusConfig[s].border}` : "bg-muted/40 text-muted-foreground border-border hover:border-primary/30"
                   }`}
                 >
                   <div className={`w-2 h-2 rounded-full ${statusConfig[s].dot}`} />
@@ -280,20 +280,20 @@ function TaskDetailPanel({ task, projectColor, onClose }: TaskDetailPanelProps) 
           {/* Progress */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Tiến độ</p>
+              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Tiến độ</p>
               <div className="flex items-center gap-2">
                 {editingProgress ? (
                   <>
                     <input type="range" min="0" max="100" value={progress} onChange={(e) => setProgress(Number(e.target.value))} className="w-20" />
-                    <button onClick={() => { updateTask(task.id, { progress }); setEditingProgress(false); }} className="px-2 py-0.5 bg-teal-500 text-white rounded text-xs">Lưu</button>
+                    <button onClick={() => { updateTask(task.id, { progress }); setEditingProgress(false); }} className="px-2 py-0.5 bg-primary text-primary-foreground rounded text-xs">Lưu</button>
                   </>
                 ) : (
-                  <button onClick={() => setEditingProgress(true)} className="text-xs text-teal-600 hover:underline">Cập nhật</button>
+                  <button onClick={() => setEditingProgress(true)} className="text-xs text-primary hover:underline">Cập nhật</button>
                 )}
-                <span className="font-bold text-gray-800 text-sm">{editingProgress ? progress : task.progress}%</span>
+                <span className="font-bold text-foreground text-sm">{editingProgress ? progress : task.progress}%</span>
               </div>
             </div>
-            <div className="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden">
+            <div className="w-full bg-muted rounded-full h-2.5 overflow-hidden">
               <motion.div
                 className={`h-full rounded-full bg-gradient-to-r ${projectColor}`}
                 animate={{ width: `${editingProgress ? progress : task.progress}%` }}
@@ -304,43 +304,43 @@ function TaskDetailPanel({ task, projectColor, onClose }: TaskDetailPanelProps) 
 
           {/* Info cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="bg-gray-50 rounded-xl p-3">
-              <p className="text-xs text-gray-400 mb-1.5">Người thực hiện</p>
+            <div className="bg-muted/40 rounded-xl p-3 border border-border">
+              <p className="text-xs text-muted-foreground mb-1.5">Người thực hiện</p>
               {assignee ? (
                 <div className="flex items-center gap-2">
                   <div className={`w-7 h-7 rounded-full bg-gradient-to-br ${assignee.color} flex items-center justify-center text-white text-xs font-bold`}>{assignee.initials[0]}</div>
                   <div>
-                    <p className="text-sm font-medium text-gray-800">{assignee.name}</p>
-                    <p className="text-xs text-gray-400">{assignee.position}</p>
+                    <p className="text-sm font-medium text-foreground">{assignee.name}</p>
+                    <p className="text-xs text-muted-foreground">{assignee.position}</p>
                   </div>
                 </div>
-              ) : <p className="text-sm text-gray-400">Chưa phân công</p>}
+              ) : <p className="text-sm text-muted-foreground">Chưa phân công</p>}
             </div>
-            <div className={`rounded-xl p-3 ${isOverdue ? "bg-red-50" : "bg-gray-50"}`}>
-              <p className="text-xs text-gray-400 mb-1.5">Deadline</p>
-              <p className={`font-semibold text-sm ${isOverdue ? "text-red-600" : "text-gray-800"}`}>
+            <div className={`rounded-xl p-3 border ${isOverdue ? "bg-destructive/10 border-destructive/30" : "bg-muted/40 border-border"}`}>
+              <p className="text-xs text-muted-foreground mb-1.5">Deadline</p>
+              <p className={`font-semibold text-sm ${isOverdue ? "text-destructive" : "text-foreground"}`}>
                 {new Date(task.dueDate).toLocaleDateString("vi-VN")}
               </p>
               {isOverdue && <p className="text-xs text-red-500 mt-0.5">Đã quá hạn</p>}
             </div>
-            <div className="bg-gray-50 rounded-xl p-3">
-              <p className="text-xs text-gray-400 mb-1.5">Ước tính</p>
-              <p className="font-semibold text-sm text-gray-800">{task.estimatedHours}h</p>
+            <div className="bg-muted/40 rounded-xl p-3 border border-border">
+              <p className="text-xs text-muted-foreground mb-1.5">Ước tính</p>
+              <p className="font-semibold text-sm text-foreground">{task.estimatedHours}h</p>
             </div>
-            <div className="bg-gray-50 rounded-xl p-3">
-              <p className="text-xs text-gray-400 mb-1.5">Đã thực hiện</p>
-              <p className="font-semibold text-sm text-gray-800">{task.loggedHours}h</p>
+            <div className="bg-muted/40 rounded-xl p-3 border border-border">
+              <p className="text-xs text-muted-foreground mb-1.5">Đã thực hiện</p>
+              <p className="font-semibold text-sm text-foreground">{task.loggedHours}h</p>
             </div>
           </div>
 
           {/* Reassign */}
           <div>
-            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Phân công lại</p>
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Phân công lại</p>
             <div className="flex flex-wrap gap-2">
               {projectMembers.map((u) => (
                 <button key={u.id} onClick={() => assignTask(task.id, u.id)}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full border-2 text-xs font-medium transition-all ${
-                    task.assigneeId === u.id ? "border-teal-500 bg-teal-50 text-teal-700" : "border-gray-200 text-gray-600 hover:border-teal-300"
+                    task.assigneeId === u.id ? "border-primary bg-primary/10 text-primary" : "border-border text-muted-foreground hover:border-primary/30"
                   }`}
                 >
                   <div className={`w-5 h-5 rounded-full bg-gradient-to-br ${u.color} flex items-center justify-center text-white text-xs font-bold`}>{u.initials[0]}</div>
@@ -354,10 +354,10 @@ function TaskDetailPanel({ task, projectColor, onClose }: TaskDetailPanelProps) 
           {/* Tags */}
           {task.tags.length > 0 && (
             <div>
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Tags</p>
+              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Tags</p>
               <div className="flex flex-wrap gap-1.5">
                 {task.tags.map((tag) => (
-                  <span key={tag} className="px-2.5 py-1 bg-teal-50 text-teal-600 rounded-full text-xs">#{tag}</span>
+                  <span key={tag} className="px-2.5 py-1 bg-primary/10 text-primary rounded-full text-xs">#{tag}</span>
                 ))}
               </div>
             </div>
@@ -365,8 +365,8 @@ function TaskDetailPanel({ task, projectColor, onClose }: TaskDetailPanelProps) 
 
           {task.description && (
             <div>
-              <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Mô tả</p>
-              <p className="text-sm text-gray-700 bg-gray-50 rounded-xl p-3">{task.description}</p>
+              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Mô tả</p>
+              <p className="text-sm text-foreground bg-muted/40 rounded-xl p-3 border border-border">{task.description}</p>
             </div>
           )}
         </div>
@@ -435,6 +435,7 @@ export function ProjectDetailPage() {
   const projectDocs = project ? getDocumentsByProject(project.id) : [];
 
   const canManage = project ? canManageProject(project.id) : false;
+  const goBackToProjects = () => navigate("/dashboard/projects");
 
   const handleAddMember = (uid: string) => {
     if (!project) return;
@@ -453,9 +454,9 @@ export function ProjectDetailPage() {
   if (!project) {
     return (
       <div className="flex flex-col items-center justify-center h-64 gap-4">
-        <AlertCircle className="w-12 h-12 text-gray-300" />
-        <p className="text-gray-500">Không tìm thấy dự án</p>
-        <button onClick={() => navigate(-1)} className="px-4 py-2 bg-teal-100 text-teal-700 rounded-xl">
+        <AlertCircle className="w-12 h-12 text-muted-foreground/40" />
+        <p className="text-muted-foreground">Không tìm thấy dự án</p>
+        <button onClick={goBackToProjects} className="px-4 py-2 bg-primary/10 text-primary rounded-xl border border-primary/20 font-semibold">
           Quay lại
         </button>
       </div>
@@ -538,37 +539,37 @@ export function ProjectDetailPage() {
         return isEditing ? (
           <input autoFocus type="text" value={block.content} onChange={(e) => updateBlock(block.id, { content: e.target.value })} onBlur={() => setEditingBlock(null)} className="w-full text-2xl font-bold border-none outline-none bg-transparent" placeholder="Heading 1" />
         ) : (
-          <h1 onClick={() => setEditingBlock(block.id)} className="text-2xl font-bold cursor-text hover:bg-gray-50 px-2 py-1 rounded">{block.content || <span className="text-gray-300">Heading 1</span>}</h1>
+          <h1 onClick={() => setEditingBlock(block.id)} className="text-2xl font-bold cursor-text hover:bg-muted/50 px-2 py-1 rounded">{block.content || <span className="text-muted-foreground/40">Heading 1</span>}</h1>
         );
       case "heading2":
         return isEditing ? (
           <input autoFocus type="text" value={block.content} onChange={(e) => updateBlock(block.id, { content: e.target.value })} onBlur={() => setEditingBlock(null)} className="w-full text-xl font-bold border-none outline-none bg-transparent" placeholder="Heading 2" />
         ) : (
-          <h2 onClick={() => setEditingBlock(block.id)} className="text-xl font-bold cursor-text hover:bg-gray-50 px-2 py-1 rounded">{block.content || <span className="text-gray-300">Heading 2</span>}</h2>
+          <h2 onClick={() => setEditingBlock(block.id)} className="text-xl font-bold cursor-text hover:bg-muted/50 px-2 py-1 rounded">{block.content || <span className="text-muted-foreground/40">Heading 2</span>}</h2>
         );
       case "heading3":
         return isEditing ? (
           <input autoFocus type="text" value={block.content} onChange={(e) => updateBlock(block.id, { content: e.target.value })} onBlur={() => setEditingBlock(null)} className="w-full text-lg font-bold border-none outline-none bg-transparent" placeholder="Heading 3" />
         ) : (
-          <h3 onClick={() => setEditingBlock(block.id)} className="text-lg font-bold cursor-text hover:bg-gray-50 px-2 py-1 rounded">{block.content || <span className="text-gray-300">Heading 3</span>}</h3>
+          <h3 onClick={() => setEditingBlock(block.id)} className="text-lg font-bold cursor-text hover:bg-muted/50 px-2 py-1 rounded">{block.content || <span className="text-muted-foreground/40">Heading 3</span>}</h3>
         );
       case "text":
         return isEditing ? (
-          <textarea autoFocus value={block.content} onChange={(e) => updateBlock(block.id, { content: e.target.value })} onBlur={() => setEditingBlock(null)} rows={3} className="w-full border-none outline-none bg-transparent resize-none text-gray-700" placeholder="Nhập nội dung..." />
+          <textarea autoFocus value={block.content} onChange={(e) => updateBlock(block.id, { content: e.target.value })} onBlur={() => setEditingBlock(null)} rows={3} className="w-full border-none outline-none bg-transparent resize-none text-foreground" placeholder="Nhập nội dung..." />
         ) : (
-          <p onClick={() => setEditingBlock(block.id)} className="cursor-text hover:bg-gray-50 px-2 py-1 rounded text-gray-700 whitespace-pre-wrap">{block.content || <span className="text-gray-300">Nhập nội dung...</span>}</p>
+          <p onClick={() => setEditingBlock(block.id)} className="cursor-text hover:bg-muted/50 px-2 py-1 rounded text-foreground whitespace-pre-wrap">{block.content || <span className="text-muted-foreground/40">Nhập nội dung...</span>}</p>
         );
       case "checklist":
         return (
           <div className="space-y-2">
             {block.checklistItems?.map((item) => (
               <div key={item.id} className="flex items-center gap-3 group">
-                <input type="checkbox" checked={item.checked} onChange={(e) => updateChecklistItem(block.id, item.id, { checked: e.target.checked })} className="w-4 h-4 rounded border-gray-300 text-teal-600 focus:ring-teal-500" />
-                <input type="text" value={item.text} onChange={(e) => updateChecklistItem(block.id, item.id, { text: e.target.value })} className={`flex-1 border-none outline-none bg-transparent text-sm ${item.checked ? "line-through text-gray-400" : "text-gray-700"}`} placeholder="Checklist item..." />
-                <button onClick={() => updateBlock(block.id, { checklistItems: block.checklistItems?.filter((i) => i.id !== item.id) })} className="opacity-0 group-hover:opacity-100 transition-opacity text-gray-400 hover:text-red-500"><Trash2 className="w-3.5 h-3.5" /></button>
+                <input type="checkbox" checked={item.checked} onChange={(e) => updateChecklistItem(block.id, item.id, { checked: e.target.checked })} className="w-4 h-4 rounded border-border text-primary focus:ring-primary/30" />
+                <input type="text" value={item.text} onChange={(e) => updateChecklistItem(block.id, item.id, { text: e.target.value })} className={`flex-1 border-none outline-none bg-transparent text-sm ${item.checked ? "line-through text-muted-foreground" : "text-foreground"}`} placeholder="Checklist item..." />
+                <button onClick={() => updateBlock(block.id, { checklistItems: block.checklistItems?.filter((i) => i.id !== item.id) })} className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-destructive"><Trash2 className="w-3.5 h-3.5" /></button>
               </div>
             ))}
-            <button onClick={() => addChecklistItem(block.id)} className="text-sm text-gray-400 hover:text-teal-600 flex items-center gap-1.5 mt-1">
+            <button onClick={() => addChecklistItem(block.id)} className="text-sm text-muted-foreground hover:text-primary flex items-center gap-1.5 mt-1">
               <Plus className="w-3.5 h-3.5" /> Thêm item
             </button>
           </div>
@@ -578,20 +579,20 @@ export function ProjectDetailPage() {
         return isEditing ? (
           <textarea autoFocus value={block.content} onChange={(e) => updateBlock(block.id, { content: e.target.value })} onBlur={() => setEditingBlock(null)} rows={Math.max(3, items.length)} className="w-full border-none outline-none bg-transparent resize-none" placeholder="Mỗi dòng một item..." />
         ) : (
-          <ul className="list-disc list-inside space-y-1 cursor-text hover:bg-gray-50 px-2 py-1 rounded" onClick={() => setEditingBlock(block.id)}>
-            {items.map((item, i) => <li key={i} className="text-gray-700">{item}</li>)}
-            {items.length === 0 && <li className="text-gray-400 list-none">Mỗi dòng một item...</li>}
+          <ul className="list-disc list-inside space-y-1 cursor-text hover:bg-muted/50 px-2 py-1 rounded" onClick={() => setEditingBlock(block.id)}>
+            {items.map((item, i) => <li key={i} className="text-foreground">{item}</li>)}
+            {items.length === 0 && <li className="text-muted-foreground list-none">Mỗi dòng một item...</li>}
           </ul>
         );
       case "image":
         return isEditing ? (
-          <input autoFocus type="text" value={block.content} onChange={(e) => updateBlock(block.id, { content: e.target.value })} onBlur={() => setEditingBlock(null)} className="w-full border-2 border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-teal-500 outline-none" placeholder="Paste image URL..." />
+          <input autoFocus type="text" value={block.content} onChange={(e) => updateBlock(block.id, { content: e.target.value })} onBlur={() => setEditingBlock(null)} className="w-full border-2 border-border rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none bg-input-background text-foreground" placeholder="Paste image URL..." />
         ) : (
           <div onClick={() => setEditingBlock(block.id)} className="cursor-pointer">
             {block.content ? <img src={block.content} alt="block" className="max-w-full rounded-xl" /> : (
-              <div className="border-2 border-dashed border-gray-200 rounded-xl p-8 text-center hover:border-teal-400 transition-colors">
-                <ImageIcon className="w-10 h-10 text-gray-300 mx-auto mb-2" />
-                <p className="text-sm text-gray-400">Nhấn để thêm URL hình ảnh</p>
+              <div className="border-2 border-dashed border-border rounded-xl p-8 text-center hover:border-primary/40 transition-colors bg-muted/20">
+                <ImageIcon className="w-10 h-10 text-muted-foreground/40 mx-auto mb-2" />
+                <p className="text-sm text-muted-foreground">Nhấn để thêm URL hình ảnh</p>
               </div>
             )}
           </div>
@@ -599,19 +600,19 @@ export function ProjectDetailPage() {
       case "divider":
         return (
           <div className="flex items-center gap-3 py-2">
-            <div className="flex-1 border-t-2 border-dashed border-gray-200" />
-            <span className="text-gray-300 text-xs font-light">✦</span>
-            <div className="flex-1 border-t-2 border-dashed border-gray-200" />
+            <div className="flex-1 border-t-2 border-dashed border-border" />
+            <span className="text-muted-foreground/40 text-xs font-light">✦</span>
+            <div className="flex-1 border-t-2 border-dashed border-border" />
           </div>
         );
       case "quote":
         return isEditing ? (
-          <div className="border-l-4 border-teal-400 pl-4 py-1">
-            <textarea autoFocus value={block.content} onChange={(e) => updateBlock(block.id, { content: e.target.value })} onBlur={() => setEditingBlock(null)} rows={2} className="w-full border-none outline-none bg-transparent resize-none text-gray-600 italic" placeholder="Nhập trích dẫn..." />
+          <div className="border-l-4 border-primary/50 pl-4 py-1">
+            <textarea autoFocus value={block.content} onChange={(e) => updateBlock(block.id, { content: e.target.value })} onBlur={() => setEditingBlock(null)} rows={2} className="w-full border-none outline-none bg-transparent resize-none text-muted-foreground italic" placeholder="Nhập trích dẫn..." />
           </div>
         ) : (
-          <blockquote onClick={() => setEditingBlock(block.id)} className="border-l-4 border-teal-400 pl-4 py-1 cursor-text hover:bg-gray-50 rounded-r-lg transition-colors">
-            <p className="text-gray-600 italic leading-relaxed">{block.content || <span className="text-gray-300">Nhập trích dẫn...</span>}</p>
+          <blockquote onClick={() => setEditingBlock(block.id)} className="border-l-4 border-primary/50 pl-4 py-1 cursor-text hover:bg-muted/40 rounded-r-lg transition-colors">
+            <p className="text-muted-foreground italic leading-relaxed">{block.content || <span className="text-muted-foreground/40">Nhập trích dẫn...</span>}</p>
           </blockquote>
         );
       case "callout":
@@ -633,8 +634,8 @@ export function ProjectDetailPage() {
           </div>
         ) : (
           <div onClick={() => setEditingBlock(block.id)} className="bg-gray-900 rounded-xl p-4 cursor-text group/code relative">
-            <pre className="text-green-400 font-mono text-sm whitespace-pre-wrap overflow-x-auto">{block.content || <span className="text-gray-600">// Code ở đây...</span>}</pre>
-            <span className="absolute top-2 right-3 text-xs text-gray-600 opacity-0 group-hover/code:opacity-100 transition-opacity">Nhấn để sửa</span>
+            <pre className="text-green-400 font-mono text-sm whitespace-pre-wrap overflow-x-auto">{block.content || <span className="text-slate-500">// Code ở đây...</span>}</pre>
+            <span className="absolute top-2 right-3 text-xs text-slate-500 opacity-0 group-hover/code:opacity-100 transition-opacity">Nhấn để sửa</span>
           </div>
         );
       default: return null;
@@ -677,7 +678,7 @@ export function ProjectDetailPage() {
     <div className="max-w-7xl mx-auto pb-20">
       {/* Back + Header */}
       <div className="mb-6">
-        <button onClick={() => navigate(-1)} className="flex items-center gap-2 text-gray-500 hover:text-gray-800 mb-4 transition-colors text-sm">
+        <button onClick={goBackToProjects} className="flex items-center gap-2 text-muted-foreground hover:text-foreground mb-4 transition-colors text-sm font-medium">
           <ArrowLeft className="w-4 h-4" />
           Quay lại
         </button>
@@ -708,7 +709,7 @@ export function ProjectDetailPage() {
                 )}
                 <button
                   onClick={() => { setActiveTab("tasks"); setShowCreateTask(true); }}
-                  className="flex items-center gap-2 px-4 py-2 bg-white text-gray-800 hover:bg-white/90 rounded-xl text-sm font-medium transition-all shadow-lg"
+                  className="flex items-center gap-2 px-4 py-2 bg-card/90 text-foreground hover:bg-card rounded-xl text-sm font-medium transition-all shadow-playful-sm border border-white/40"
                 >
                   <Plus className="w-4 h-4" />
                   Thêm task
@@ -749,12 +750,12 @@ export function ProjectDetailPage() {
         </div>
 
         {/* Progress bar */}
-        <div className="bg-white rounded-xl border border-gray-200 p-4 shadow-sm mb-4">
+        <div className="bg-card rounded-xl border border-border p-4 shadow-playful-sm mb-4">
           <div className="flex justify-between text-sm mb-2">
-            <span className="font-medium text-gray-700">Tiến độ dự án</span>
-            <span className="font-bold text-gray-900">{progress}%</span>
+            <span className="font-semibold text-muted-foreground">Tiến độ dự án</span>
+            <span className="font-black text-foreground">{progress}%</span>
           </div>
-          <div className="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
+          <div className="w-full bg-muted rounded-full h-3 overflow-hidden">
             <motion.div
               className={`h-full rounded-full bg-gradient-to-r ${project.color}`}
               initial={{ width: 0 }}
@@ -766,20 +767,20 @@ export function ProjectDetailPage() {
             {statusChartData.map((s) => (
               <div key={s.name} className="flex items-center gap-1.5">
                 <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: s.color }} />
-                <span className="text-gray-500">{s.name}: <strong className="text-gray-800">{s.value}</strong></span>
+                <span className="text-muted-foreground">{s.name}: <strong className="text-foreground">{s.value}</strong></span>
               </div>
             ))}
           </div>
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-1 bg-gray-100 rounded-xl p-1 overflow-x-auto">
+        <div className="flex gap-1 bg-muted/70 rounded-xl p-1 overflow-x-auto border border-border">
           {tabs.map(({ id, icon: Icon, label }) => (
             <button
               key={id}
               onClick={() => setActiveTab(id)}
               className={`flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium transition-all whitespace-nowrap ${
-                activeTab === id ? "bg-white text-teal-600 shadow-sm" : "text-gray-500 hover:text-gray-700"
+                activeTab === id ? "bg-card text-primary shadow-playful-sm border border-primary/20" : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -795,9 +796,9 @@ export function ProjectDetailPage() {
           <motion.div key="overview" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="space-y-5">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
               {/* Status pie chart */}
-              <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
-                <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-                  <Activity className="w-4 h-4 text-teal-600" />
+              <div className="bg-card rounded-2xl border border-border p-5 shadow-playful-sm">
+                <h3 className="font-bold text-foreground mb-4 flex items-center gap-2">
+                  <Activity className="w-4 h-4 text-primary" />
                   Phân bố trạng thái
                 </h3>
                 {statusChartData.length > 0 ? (
@@ -812,30 +813,30 @@ export function ProjectDetailPage() {
                         <div key={item.name} className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
                             <div className="w-3 h-3 rounded-full" style={{ backgroundColor: item.color }} />
-                            <span className="text-sm text-gray-600">{item.name}</span>
+                            <span className="text-sm text-muted-foreground">{item.name}</span>
                           </div>
                           <div className="flex items-center gap-2">
-                            <div className="w-20 bg-gray-100 rounded-full h-1.5 overflow-hidden">
+                            <div className="w-20 bg-muted rounded-full h-1.5 overflow-hidden">
                               <div className="h-full rounded-full" style={{ width: `${(item.value / stats.total) * 100}%`, backgroundColor: item.color }} />
                             </div>
-                            <span className="font-bold text-gray-800 text-sm w-5 text-right">{item.value}</span>
+                            <span className="font-bold text-foreground text-sm w-5 text-right">{item.value}</span>
                           </div>
                         </div>
                       ))}
                     </div>
                   </div>
                 ) : (
-                  <div className="text-center py-8 text-gray-300">
+                  <div className="text-center py-8 text-muted-foreground/40">
                     <BarChart2 className="w-10 h-10 mx-auto mb-2" />
-                    <p className="text-sm">Chưa có dữ liệu</p>
+                      <p className="text-sm text-muted-foreground">Chưa có dữ liệu</p>
                   </div>
                 )}
               </div>
 
               {/* Member workload chart */}
-              <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
-                <h3 className="font-bold text-gray-900 mb-4 flex items-center gap-2">
-                  <Users className="w-4 h-4 text-blue-600" />
+              <div className="bg-card rounded-2xl border border-border p-5 shadow-playful-sm">
+                <h3 className="font-bold text-foreground mb-4 flex items-center gap-2">
+                  <Users className="w-4 h-4 text-info" />
                   Khối lượng theo thành viên
                 </h3>
                 <ResponsiveContainer width="100%" height={160}>
@@ -857,13 +858,13 @@ export function ProjectDetailPage() {
             </div>
 
             {/* Recent tasks */}
-            <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+            <div className="bg-card rounded-2xl border border-border p-5 shadow-playful-sm">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-bold text-gray-900 flex items-center gap-2">
+                <h3 className="font-bold text-foreground flex items-center gap-2">
                   <Zap className="w-4 h-4 text-amber-500" />
                   Công việc đang làm
                 </h3>
-                <button onClick={() => setActiveTab("tasks")} className="text-sm text-teal-600 hover:underline flex items-center gap-1">
+                <button onClick={() => setActiveTab("tasks")} className="text-sm text-primary hover:underline flex items-center gap-1 font-semibold">
                   Xem tất cả <ChevronRight className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -871,15 +872,15 @@ export function ProjectDetailPage() {
                 {projectTasks.filter((t) => t.status === "inprogress").slice(0, 4).map((task) => {
                   const assignee = getUserById(task.assigneeId);
                   return (
-                    <motion.div key={task.id} whileHover={{ x: 4 }} onClick={() => setSelectedTask(task)} className="flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer transition-all group">
+                    <motion.div key={task.id} whileHover={{ x: 4 }} onClick={() => setSelectedTask(task)} className="flex items-center gap-3 p-3 rounded-xl hover:bg-muted/40 cursor-pointer transition-all group">
                       <div className={`w-2 h-2 rounded-full bg-blue-500 flex-shrink-0`} />
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-gray-800 truncate group-hover:text-teal-600">{task.title}</p>
+                        <p className="text-sm font-medium text-foreground truncate group-hover:text-primary">{task.title}</p>
                         <div className="flex items-center gap-3 mt-1">
-                          <div className="flex-1 bg-gray-100 rounded-full h-1.5 overflow-hidden">
+                          <div className="flex-1 bg-muted rounded-full h-1.5 overflow-hidden">
                             <div className={`h-full rounded-full bg-gradient-to-r ${project.color}`} style={{ width: `${task.progress}%` }} />
                           </div>
-                          <span className="text-xs text-gray-400">{task.progress}%</span>
+                          <span className="text-xs text-muted-foreground">{task.progress}%</span>
                         </div>
                       </div>
                       {assignee && (
@@ -891,7 +892,7 @@ export function ProjectDetailPage() {
                   );
                 })}
                 {projectTasks.filter((t) => t.status === "inprogress").length === 0 && (
-                  <p className="text-sm text-gray-400 text-center py-4">Không có task đang thực hiện</p>
+                  <p className="text-sm text-muted-foreground text-center py-4">Không có task đang thực hiện</p>
                 )}
               </div>
             </div>
@@ -902,12 +903,12 @@ export function ProjectDetailPage() {
         {activeTab === "tasks" && (
           <motion.div key="tasks" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="font-bold text-gray-900">Kanban Board</h3>
+              <h3 className="font-bold text-foreground">Kanban Board</h3>
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => setShowCreateTask(!showCreateTask)}
-                className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-teal-500 to-blue-600 text-white rounded-xl text-sm font-medium shadow-sm"
+                className="flex items-center gap-2 px-4 py-2 gradient-blue text-white rounded-xl text-sm font-medium shadow-playful-sm border-bold"
               >
                 <Plus className="w-4 h-4" />
                 Thêm task
@@ -931,7 +932,7 @@ export function ProjectDetailPage() {
                 return (
                   <div
                     key={status}
-                    className={`flex flex-col min-h-[300px] rounded-2xl transition-all duration-200 ${isDragOver ? "ring-2 ring-teal-400 bg-teal-50/50" : "bg-gray-50"}`}
+                    className={`flex flex-col min-h-[300px] rounded-2xl transition-all duration-200 border ${isDragOver ? "ring-2 ring-primary/40 bg-primary/5 border-primary/30" : "bg-muted/40 border-border"}`}
                     onDragOver={(e) => { e.preventDefault(); setDragOverCol(status); }}
                     onDragLeave={() => setDragOverCol(null)}
                     onDrop={() => {
@@ -942,7 +943,7 @@ export function ProjectDetailPage() {
                   >
                     <div className="p-3 flex items-center gap-2">
                       <div className={`w-3 h-3 rounded-full ${sc.dot}`} />
-                      <span className="font-semibold text-gray-700 text-sm">{sc.label}</span>
+                      <span className="font-semibold text-foreground text-sm">{sc.label}</span>
                       <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${sc.bg} ${sc.color}`}>{colTasks.length}</span>
                     </div>
 
@@ -962,17 +963,17 @@ export function ProjectDetailPage() {
                               onDragStart={(e) => { setDraggingId(task.id); (e.target as HTMLElement).style.opacity = "0.4"; }}
                               onDragEnd={(e) => { (e.target as HTMLElement).style.opacity = "1"; }}
                               onClick={() => setSelectedTask(task)}
-                              className="bg-white rounded-xl border border-gray-200 p-3 shadow-sm hover:shadow-md hover:border-teal-300 cursor-pointer transition-all group select-none"
+                              className="bg-card rounded-xl border border-border p-3 shadow-playful-sm hover:shadow-playful hover:border-primary/30 cursor-pointer transition-all group select-none"
                             >
                               <div className="flex items-center justify-between mb-1.5">
                                 <span className={`text-xs font-medium ${priorityConfig[task.priority].color} ${priorityConfig[task.priority].bg} px-1.5 py-0.5 rounded-full`}>
                                   {priorityConfig[task.priority].icon} {priorityConfig[task.priority].label}
                                 </span>
-                                <button onClick={(e) => { e.stopPropagation(); deleteTask(task.id); }} className="opacity-0 group-hover:opacity-100 p-0.5 hover:text-red-500 text-gray-300 transition-all">
+                                <button onClick={(e) => { e.stopPropagation(); deleteTask(task.id); }} className="opacity-0 group-hover:opacity-100 p-0.5 hover:text-destructive text-muted-foreground/50 transition-all">
                                   <Trash2 className="w-3 h-3" />
                                 </button>
                               </div>
-                              <p className="text-sm font-medium text-gray-900 mb-2 line-clamp-2 group-hover:text-teal-700 transition-colors">{task.title}</p>
+                              <p className="text-sm font-medium text-foreground mb-2 line-clamp-2 group-hover:text-primary transition-colors">{task.title}</p>
                               {task.status === "inprogress" && (
                                 <div className="mb-2">
                                   <div className="w-full bg-gray-100 rounded-full h-1.5 overflow-hidden">
@@ -981,7 +982,7 @@ export function ProjectDetailPage() {
                                 </div>
                               )}
                               <div className="flex items-center justify-between mt-1">
-                                <div className={`flex items-center gap-1 text-xs ${isOverdue ? "text-red-500" : "text-gray-400"}`}>
+                                <div className={`flex items-center gap-1 text-xs ${isOverdue ? "text-destructive" : "text-muted-foreground"}`}>
                                   <Clock className="w-3 h-3" />
                                   {new Date(task.dueDate).toLocaleDateString("vi-VN", { day: "2-digit", month: "2-digit" })}
                                 </div>
@@ -995,8 +996,8 @@ export function ProjectDetailPage() {
                       </AnimatePresence>
                       {colTasks.length === 0 && (
                         <div className={`flex flex-col items-center justify-center py-6 ${isDragOver ? "opacity-100" : "opacity-40"}`}>
-                          <sc.icon className={`w-6 h-6 mb-1 ${isDragOver ? sc.color : "text-gray-300"}`} />
-                          <p className="text-xs text-gray-400">{isDragOver ? "Thả vào đây" : "Trống"}</p>
+                          <sc.icon className={`w-6 h-6 mb-1 ${isDragOver ? sc.color : "text-muted-foreground/40"}`} />
+                          <p className="text-xs text-muted-foreground">{isDragOver ? "Thả vào đây" : "Trống"}</p>
                         </div>
                       )}
                     </div>
@@ -1011,9 +1012,9 @@ export function ProjectDetailPage() {
         {activeTab === "team" && (
           <motion.div key="team" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="space-y-5">
             <div className="flex items-center justify-between">
-              <h3 className="font-bold text-gray-900">Thành viên nhóm ({members.length})</h3>
+              <h3 className="font-bold text-foreground">Thành viên nhóm ({members.length})</h3>
               {canManage && (
-                <button onClick={() => setShowAddMember(!showAddMember)} className="flex items-center gap-2 px-4 py-2 bg-teal-100 text-teal-700 rounded-xl text-sm font-medium hover:bg-teal-200 transition-colors">
+                <button onClick={() => setShowAddMember(!showAddMember)} className="flex items-center gap-2 px-4 py-2 bg-primary/10 text-primary rounded-xl text-sm font-medium hover:bg-primary/15 transition-colors border border-primary/20">
                   <UserPlus className="w-4 h-4" />
                   Thêm thành viên
                 </button>
@@ -1025,26 +1026,26 @@ export function ProjectDetailPage() {
               {showAddMember && (
                 <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden">
                   {nonMembers.length > 0 ? (
-                    <div className="bg-teal-50 border border-teal-200 rounded-2xl p-4 mb-2">
-                      <p className="text-sm font-semibold text-teal-800 mb-3">Chọn thành viên để thêm vào dự án:</p>
+                    <div className="bg-primary/5 border border-primary/20 rounded-2xl p-4 mb-2">
+                      <p className="text-sm font-semibold text-primary mb-3">Chọn thành viên để thêm vào dự án:</p>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {nonMembers.map((u) => (
                           <button key={u.id} onClick={() => handleAddMember(u.id)}
-                            className="flex items-center gap-2 px-3 py-2.5 bg-white border border-teal-200 rounded-xl hover:border-teal-400 hover:shadow-sm text-sm transition-all group/add text-left">
+                            className="flex items-center gap-2 px-3 py-2.5 bg-card border border-border rounded-xl hover:border-primary/40 hover:shadow-playful-sm text-sm transition-all group/add text-left">
                             <div className={`w-9 h-9 rounded-lg bg-gradient-to-br ${u.color} flex items-center justify-center text-white text-xs font-bold flex-shrink-0`}>{u.initials}</div>
                             <div className="flex-1 min-w-0">
-                              <p className="font-medium text-gray-800 truncate">{u.name}</p>
-                              <p className="text-xs text-gray-400">{u.position}</p>
+                              <p className="font-medium text-foreground truncate">{u.name}</p>
+                              <p className="text-xs text-muted-foreground">{u.position}</p>
                             </div>
-                            <div className="w-6 h-6 rounded-full bg-teal-100 flex items-center justify-center flex-shrink-0 opacity-0 group-hover/add:opacity-100 transition-opacity">
-                              <Plus className="w-3.5 h-3.5 text-teal-600" />
+                            <div className="w-6 h-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 opacity-0 group-hover/add:opacity-100 transition-opacity">
+                              <Plus className="w-3.5 h-3.5 text-primary" />
                             </div>
                           </button>
                         ))}
                       </div>
                     </div>
                   ) : (
-                    <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 text-center text-sm text-gray-500 mb-2">
+                    <div className="bg-muted/40 border border-border rounded-xl p-4 text-center text-sm text-muted-foreground mb-2">
                       ✅ Tất cả nhân viên đã là thành viên của dự án
                     </div>
                   )}
@@ -1061,7 +1062,7 @@ export function ProjectDetailPage() {
                 const isManager = project.managerId === member.id;
 
                 return (
-                  <motion.div key={member.id} whileHover={{ y: -2 }} className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+                  <motion.div key={member.id} whileHover={{ y: -2 }} className="bg-card rounded-2xl border border-border p-5 shadow-playful-sm">
                     <div className="flex items-start gap-4">
                       <div className="relative">
                         <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${member.color} flex items-center justify-center text-white font-bold text-lg shadow-md`}>
@@ -1076,15 +1077,15 @@ export function ProjectDetailPage() {
                       <div className="flex-1">
                         <div className="flex items-start justify-between">
                           <div>
-                            <p className="font-bold text-gray-900">{member.name}</p>
-                            <p className="text-sm text-gray-500">{member.position}</p>
+                            <p className="font-bold text-foreground">{member.name}</p>
+                            <p className="text-sm text-muted-foreground">{member.position}</p>
                             {isManager && <span className="text-xs font-semibold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full mt-1 inline-block">⭐ Trưởng nhóm</span>}
                           </div>
                           {canManage && !isManager && (
                             <button
                               onClick={() => handleRemoveMember(member.id)}
                               title="Xoá khỏi dự án"
-                              className="p-1.5 text-gray-300 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors"
+                              className="p-1.5 text-muted-foreground/50 hover:text-destructive hover:bg-destructive/10 rounded-lg transition-colors"
                             >
                               <UserMinus className="w-4 h-4" />
                             </button>
@@ -1095,9 +1096,9 @@ export function ProjectDetailPage() {
 
                     {/* Task stats */}
                     <div className="mt-4 grid grid-cols-3 gap-2 text-center">
-                      <div className="bg-gray-50 rounded-xl p-2">
-                        <p className="font-bold text-gray-900">{memberTasks.length}</p>
-                        <p className="text-xs text-gray-400">Tổng task</p>
+                      <div className="bg-muted/40 rounded-xl p-2 border border-border">
+                        <p className="font-bold text-foreground">{memberTasks.length}</p>
+                        <p className="text-xs text-muted-foreground">Tổng task</p>
                       </div>
                       <div className="bg-blue-50 rounded-xl p-2">
                         <p className="font-bold text-blue-700">{activeTasks.length}</p>
@@ -1112,11 +1113,11 @@ export function ProjectDetailPage() {
                     {/* Progress */}
                     {memberTasks.length > 0 && (
                       <div className="mt-3">
-                        <div className="flex justify-between text-xs text-gray-400 mb-1">
+                        <div className="flex justify-between text-xs text-muted-foreground mb-1">
                           <span>Tiến độ</span>
                           <span>{Math.round((doneTasks.length / memberTasks.length) * 100)}%</span>
                         </div>
-                        <div className="w-full bg-gray-100 rounded-full h-2 overflow-hidden">
+                        <div className="w-full bg-muted rounded-full h-2 overflow-hidden">
                           <div className={`h-full rounded-full bg-gradient-to-r ${project.color}`} style={{ width: `${(doneTasks.length / memberTasks.length) * 100}%` }} />
                         </div>
                       </div>
@@ -1125,7 +1126,7 @@ export function ProjectDetailPage() {
                     {/* Recent tasks */}
                     <div className="mt-3 space-y-1">
                       {activeTasks.slice(0, 2).map((t) => (
-                        <div key={t.id} className="flex items-center gap-2 text-xs text-gray-500">
+                        <div key={t.id} className="flex items-center gap-2 text-xs text-muted-foreground">
                           <div className={`w-1.5 h-1.5 rounded-full ${statusConfig[t.status].dot}`} />
                           <span className="truncate">{t.title}</span>
                         </div>
@@ -1141,20 +1142,20 @@ export function ProjectDetailPage() {
         {/* ===== TIMELINE TAB ===== */}
         {activeTab === "timeline" && (
           <motion.div key="timeline" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-            <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-              <div className="p-4 border-b border-gray-100 flex items-center gap-2">
-                <TrendingUp className="w-5 h-5 text-teal-600" />
-                <h3 className="font-bold text-gray-900">Timeline dự án</h3>
+            <div className="bg-card rounded-2xl border border-border shadow-playful-sm overflow-hidden">
+              <div className="p-4 border-b border-border flex items-center gap-2">
+                <TrendingUp className="w-5 h-5 text-primary" />
+                <h3 className="font-bold text-foreground">Timeline dự án</h3>
               </div>
 
               <div className="overflow-x-auto">
                 <div className="min-w-[620px] md:min-w-[700px]">
                   {/* Header */}
-                  <div className="flex border-b border-gray-100 bg-gray-50">
-                    <div className="w-56 flex-shrink-0 p-3 text-xs text-gray-400 font-medium border-r border-gray-100">Task</div>
+                  <div className="flex border-b border-border bg-muted/40">
+                    <div className="w-56 flex-shrink-0 p-3 text-xs text-muted-foreground font-medium border-r border-border">Task</div>
                     <div className="flex-1 flex">
                       {timelineDates.map((d, i) => (
-                        <div key={i} className="flex-1 text-center text-xs text-gray-400 py-2 border-r border-gray-100">
+                        <div key={i} className="flex-1 text-center text-xs text-muted-foreground py-2 border-r border-border/60">
                           {d.getDate()}/{d.getMonth() + 1}
                         </div>
                       ))}
@@ -1166,14 +1167,14 @@ export function ProjectDetailPage() {
                     const assignee = getUserById(task.assigneeId);
                     const isOverdue = new Date(task.dueDate) < today && task.status !== "done";
                     return (
-                      <div key={task.id} onClick={() => setSelectedTask(task)} className="flex items-center border-b border-gray-50 hover:bg-gray-50/50 cursor-pointer transition-colors">
-                        <div className="w-56 flex-shrink-0 px-3 py-3 border-r border-gray-100">
+                      <div key={task.id} onClick={() => setSelectedTask(task)} className="flex items-center border-b border-border/60 hover:bg-muted/30 cursor-pointer transition-colors">
+                        <div className="w-56 flex-shrink-0 px-3 py-3 border-r border-border/60">
                           <div className="flex items-center gap-2">
                             {assignee && (
                               <div className={`w-6 h-6 rounded-full bg-gradient-to-br ${assignee.color} flex items-center justify-center text-white text-xs font-bold flex-shrink-0`}>{assignee.initials[0]}</div>
                             )}
                             <div className="min-w-0">
-                              <p className="text-xs font-medium text-gray-800 truncate">{task.title}</p>
+                              <p className="text-xs font-medium text-foreground truncate">{task.title}</p>
                               <div className="flex items-center gap-1">
                                 <div className={`w-1.5 h-1.5 rounded-full ${statusConfig[task.status].dot}`} />
                                 <p className={`text-xs ${statusConfig[task.status].color}`}>{statusConfig[task.status].label}</p>
@@ -1183,7 +1184,7 @@ export function ProjectDetailPage() {
                         </div>
                         <div className="flex-1 relative h-12">
                           <div className="absolute inset-0 flex">
-                            {timelineDates.map((_, i) => <div key={i} className="flex-1 border-r border-gray-50" />)}
+                            {timelineDates.map((_, i) => <div key={i} className="flex-1 border-r border-border/40" />)}
                           </div>
                           <div className="absolute top-0 bottom-0 w-0.5 bg-red-400/40" style={{ left: `${(todayOffset / totalDays) * 100}%` }} />
                           <motion.div className="absolute top-1/2 -translate-y-1/2 h-7 rounded-xl" style={pos} whileHover={{ scaleY: 1.15 }}>
@@ -1208,27 +1209,27 @@ export function ProjectDetailPage() {
         {/* ===== NOTES TAB ===== */}
         {activeTab === "notes" && (
           <motion.div key="notes" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-            <div className="bg-white rounded-2xl border border-gray-200 shadow-sm">
+            <div className="bg-card rounded-2xl border border-border shadow-playful-sm">
               {/* Document header */}
               <div className={`h-20 bg-gradient-to-r ${project.color} rounded-t-2xl`} />
               <div className="px-10 pb-4 -mt-6 relative z-10">
-                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white shadow-lg flex items-center justify-center text-2xl mb-3 border border-gray-100">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-card shadow-playful-sm flex items-center justify-center text-2xl mb-3 border border-border">
                   📋
                 </div>
                 <div className="flex items-center justify-between flex-wrap gap-3">
                   <div>
-                    <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">{project.name}</h1>
-                    <p className="text-gray-500 mt-0.5">{project.description || "Ghi chú và tài liệu dự án"}</p>
+                    <h1 className="text-2xl sm:text-3xl font-bold text-foreground">{project.name}</h1>
+                    <p className="text-muted-foreground mt-0.5">{project.description || "Ghi chú và tài liệu dự án"}</p>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-gray-400">
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
                     <span>Cập nhật lúc</span>
-                    <span className="font-medium text-gray-600">{new Date().toLocaleDateString("vi-VN")}</span>
+                    <span className="font-medium text-foreground">{new Date().toLocaleDateString("vi-VN")}</span>
                   </div>
                 </div>
               </div>
 
               {/* Divider */}
-              <div className="mx-4 sm:mx-10 border-t border-gray-100 mb-6" />
+              <div className="mx-4 sm:mx-10 border-t border-border mb-6" />
 
               {/* Blocks area */}
               <div className="px-4 sm:px-10 pb-8">
@@ -1237,11 +1238,11 @@ export function ProjectDetailPage() {
                     <Reorder.Item key={block.id} value={block}>
                       <motion.div layout className="group relative flex gap-2 items-start">
                         <div className="opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 cursor-grab active:cursor-grabbing pt-1.5">
-                          <GripVertical className="w-5 h-5 text-gray-300 hover:text-gray-500" />
+                          <GripVertical className="w-5 h-5 text-muted-foreground/40 hover:text-muted-foreground" />
                         </div>
                         <div className="flex-1 min-w-0">{renderBlock(block)}</div>
                         <div className="opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 pt-1.5">
-                          <button onClick={() => deleteBlock(block.id)} className="p-1 hover:bg-red-50 rounded text-gray-300 hover:text-red-500 transition-colors">
+                          <button onClick={() => deleteBlock(block.id)} className="p-1 hover:bg-destructive/10 rounded text-muted-foreground/40 hover:text-destructive transition-colors">
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
                         </div>
@@ -1253,7 +1254,7 @@ export function ProjectDetailPage() {
                 <div className="mt-6 relative">
                   <button
                     onClick={() => setShowBlockMenu(!showBlockMenu)}
-                    className="flex items-center gap-2 text-gray-400 hover:text-teal-600 hover:bg-teal-50 px-3 py-2 rounded-xl transition-all text-sm font-medium group/add"
+                    className="flex items-center gap-2 text-muted-foreground hover:text-primary hover:bg-primary/5 px-3 py-2 rounded-xl transition-all text-sm font-medium group/add"
                   >
                     <div className="w-6 h-6 rounded-full border-2 border-current flex items-center justify-center">
                       <Plus className="w-3.5 h-3.5" />
@@ -1268,9 +1269,9 @@ export function ProjectDetailPage() {
                         initial={{ opacity: 0, y: -8, scale: 0.96 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: -8, scale: 0.96 }}
-                        className="absolute top-full left-0 mt-1 bg-white rounded-xl shadow-2xl border border-gray-200 p-2 z-20 w-64"
+                        className="absolute top-full left-0 mt-1 bg-card rounded-xl shadow-playful-lg border border-border p-2 z-20 w-64"
                       >
-                        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider px-2 pt-1 pb-1.5">Văn bản</p>
+                        <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider px-2 pt-1 pb-1.5">Văn bản</p>
                         {[
                           { type: "heading1" as BlockType, icon: Heading1, label: "Heading 1", desc: "Tiêu đề lớn" },
                           { type: "heading2" as BlockType, icon: Heading2, label: "Heading 2", desc: "Tiêu đề vừa" },
@@ -1279,17 +1280,17 @@ export function ProjectDetailPage() {
                           { type: "quote" as BlockType, icon: Quote, label: "Trích dẫn", desc: "Blockquote" },
                         ].map(({ type, icon: Icon, label, desc }) => (
                           <button key={type} onClick={() => addBlock(type)} className="w-full flex items-center gap-2.5 px-2 py-2 hover:bg-gray-50 rounded-lg text-sm transition-colors">
-                            <div className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                              <Icon className="w-4 h-4 text-gray-500" />
+                            <div className="w-8 h-8 bg-muted rounded-lg flex items-center justify-center flex-shrink-0">
+                              <Icon className="w-4 h-4 text-muted-foreground" />
                             </div>
                             <div className="text-left">
-                              <p className="font-medium text-gray-700">{label}</p>
-                              <p className="text-xs text-gray-400">{desc}</p>
+                              <p className="font-medium text-foreground">{label}</p>
+                              <p className="text-xs text-muted-foreground">{desc}</p>
                             </div>
                           </button>
                         ))}
-                        <div className="border-t border-gray-100 my-1.5" />
-                        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider px-2 pb-1.5">Đặc biệt</p>
+                        <div className="border-t border-border my-1.5" />
+                        <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider px-2 pb-1.5">Đặc biệt</p>
                         {[
                           { type: "checklist" as BlockType, icon: CheckSquare, label: "Checklist", desc: "Danh sách việc cần làm" },
                           { type: "bulletlist" as BlockType, icon: ListIcon, label: "Bullet List", desc: "Danh sách dấu đầu dòng" },
@@ -1299,12 +1300,12 @@ export function ProjectDetailPage() {
                           { type: "divider" as BlockType, icon: Minus, label: "Divider", desc: "Đường phân cách" },
                         ].map(({ type, icon: Icon, label, desc }) => (
                           <button key={type} onClick={() => addBlock(type)} className="w-full flex items-center gap-2.5 px-2 py-2 hover:bg-gray-50 rounded-lg text-sm transition-colors">
-                            <div className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                              <Icon className="w-4 h-4 text-gray-500" />
+                            <div className="w-8 h-8 bg-muted rounded-lg flex items-center justify-center flex-shrink-0">
+                              <Icon className="w-4 h-4 text-muted-foreground" />
                             </div>
                             <div className="text-left">
-                              <p className="font-medium text-gray-700">{label}</p>
-                              <p className="text-xs text-gray-400">{desc}</p>
+                              <p className="font-medium text-foreground">{label}</p>
+                              <p className="text-xs text-muted-foreground">{desc}</p>
                             </div>
                           </button>
                         ))}
@@ -1320,19 +1321,19 @@ export function ProjectDetailPage() {
         {/* ===== DOCUMENTS TAB ===== */}
         {activeTab === "documents" && (
           <motion.div key="documents" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-            <div className="bg-white rounded-2xl border border-gray-200 shadow-sm">
+            <div className="bg-card rounded-2xl border border-border shadow-playful-sm">
               <div className="p-6">
                 <div className="flex items-center justify-between mb-6">
                   <div>
-                    <h3 className="text-lg font-bold text-gray-900">Tài liệu dự án</h3>
-                    <p className="text-sm text-gray-500 mt-1">
+                    <h3 className="text-lg font-bold text-foreground">Tài liệu dự án</h3>
+                    <p className="text-sm text-muted-foreground mt-1">
                       {canManage ? "Quản lý và chia sẻ tài liệu cho thành viên" : "Xem và tải xuống tài liệu từ quản lý"}
                     </p>
                   </div>
                   {canManage && (
                     <button
                       onClick={() => setShowUploadModal(true)}
-                      className="flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-teal-500 to-blue-600 text-white rounded-xl font-medium hover:shadow-lg transition-all"
+                      className="flex items-center gap-2 px-4 py-2.5 gradient-blue text-white rounded-xl font-medium hover:shadow-playful-sm transition-all border-bold"
                     >
                       <Upload className="w-4 h-4" />
                       Upload tài liệu
@@ -1342,11 +1343,11 @@ export function ProjectDetailPage() {
 
                 {projectDocs.length === 0 ? (
                   <div className="text-center py-16 px-4">
-                    <div className="w-20 h-20 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                      <File className="w-10 h-10 text-gray-300" />
+                    <div className="w-20 h-20 bg-muted rounded-2xl flex items-center justify-center mx-auto mb-4">
+                      <File className="w-10 h-10 text-muted-foreground/40" />
                     </div>
-                    <h4 className="text-lg font-semibold text-gray-700 mb-2">Chưa có tài liệu</h4>
-                    <p className="text-sm text-gray-500 mb-6">
+                    <h4 className="text-lg font-semibold text-foreground mb-2">Chưa có tài liệu</h4>
+                    <p className="text-sm text-muted-foreground mb-6">
                       {canManage ? "Upload tài liệu đầu tiên cho dự án này" : "Chưa có tài liệu nào được chia sẻ"}
                     </p>
                   </div>
@@ -1376,14 +1377,14 @@ export function ProjectDetailPage() {
                           key={doc.id}
                           initial={{ opacity: 0, x: -10 }}
                           animate={{ opacity: 1, x: 0 }}
-                          className="group flex items-center gap-4 p-4 border border-gray-200 rounded-xl hover:border-teal-300 hover:bg-teal-50/30 transition-all"
+                          className="group flex items-center gap-4 p-4 border border-border rounded-xl hover:border-primary/30 hover:bg-muted/30 transition-all"
                         >
                           <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${fileColors[doc.type]} flex items-center justify-center text-2xl flex-shrink-0`}>
                             {fileIcons[doc.type]}
                           </div>
                           <div className="flex-1 min-w-0">
-                            <h4 className="font-semibold text-gray-900 truncate">{doc.name}</h4>
-                            <div className="flex items-center gap-3 mt-1 text-xs text-gray-500">
+                            <h4 className="font-semibold text-foreground truncate">{doc.name}</h4>
+                            <div className="flex items-center gap-3 mt-1 text-xs text-muted-foreground">
                               <span>{doc.size}</span>
                               <span>•</span>
                               <span>{doc.type.toUpperCase()}</span>
@@ -1393,7 +1394,7 @@ export function ProjectDetailPage() {
                               <span>{new Date(doc.uploadedAt).toLocaleDateString("vi-VN")}</span>
                             </div>
                             {doc.description && (
-                              <p className="text-sm text-gray-600 mt-1.5 line-clamp-1">{doc.description}</p>
+                              <p className="text-sm text-muted-foreground mt-1.5 line-clamp-1">{doc.description}</p>
                             )}
                           </div>
                           <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -1402,7 +1403,7 @@ export function ProjectDetailPage() {
                                 // Mock download
                                 alert(`Đang tải xuống: ${doc.name}\nURL: ${doc.url}`);
                               }}
-                              className="p-2 bg-teal-100 text-teal-700 rounded-lg hover:bg-teal-200 transition-colors"
+                              className="p-2 bg-primary/10 text-primary rounded-lg hover:bg-primary/15 transition-colors"
                               title="Tải xuống"
                             >
                               <Download className="w-4 h-4" />
@@ -1447,32 +1448,32 @@ export function ProjectDetailPage() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden"
+              className="bg-card rounded-2xl shadow-playful-lg max-w-lg w-full overflow-hidden border-bold"
             >
-              <div className="bg-gradient-to-r from-teal-500 to-blue-600 p-6 text-white">
+              <div className="gradient-blue p-6 text-white">
                 <h3 className="text-xl font-bold">Upload tài liệu mới</h3>
                 <p className="text-white/80 text-sm mt-1">Thêm tài liệu để chia sẻ với team</p>
               </div>
 
               <div className="p-6 space-y-4">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">Tên file *</label>
+                  <label className="block text-sm font-semibold text-foreground mb-2">Tên file *</label>
                   <input
                     type="text"
                     value={uploadForm.name}
                     onChange={(e) => setUploadForm({ ...uploadForm, name: e.target.value })}
                     placeholder="VD: Tài liệu kỹ thuật.pdf"
-                    className="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none"
+                    className="w-full px-4 py-2.5 border border-border rounded-xl focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none bg-input-background text-foreground"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">Loại file *</label>
+                    <label className="block text-sm font-semibold text-foreground mb-2">Loại file *</label>
                     <select
                       value={uploadForm.type}
                       onChange={(e) => setUploadForm({ ...uploadForm, type: e.target.value as DocumentType })}
-                      className="w-full px-4 py-2.5 border border-gray-200 rounded-xl bg-white focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none"
+                      className="w-full px-4 py-2.5 border border-border rounded-xl bg-input-background focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none text-foreground"
                     >
                       <option value="pdf">📄 PDF</option>
                       <option value="doc">📝 Word</option>
@@ -1484,25 +1485,25 @@ export function ProjectDetailPage() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">Kích thước *</label>
+                    <label className="block text-sm font-semibold text-foreground mb-2">Kích thước *</label>
                     <input
                       type="text"
                       value={uploadForm.size}
                       onChange={(e) => setUploadForm({ ...uploadForm, size: e.target.value })}
                       placeholder="VD: 2.5 MB"
-                      className="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none"
+                      className="w-full px-4 py-2.5 border border-border rounded-xl focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none bg-input-background text-foreground"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">Mô tả (optional)</label>
+                  <label className="block text-sm font-semibold text-foreground mb-2">Mô tả (optional)</label>
                   <textarea
                     value={uploadForm.description}
                     onChange={(e) => setUploadForm({ ...uploadForm, description: e.target.value })}
                     placeholder="Mô tả ngắn gọn về tài liệu..."
                     rows={3}
-                    className="w-full px-4 py-2.5 border border-gray-200 rounded-xl resize-none focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none"
+                    className="w-full px-4 py-2.5 border border-border rounded-xl resize-none focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none bg-input-background text-foreground"
                   />
                 </div>
 
@@ -1520,7 +1521,7 @@ export function ProjectDetailPage() {
                       setShowUploadModal(false);
                       setUploadForm({ name: "", type: "pdf", size: "", description: "" });
                     }}
-                    className="flex-1 px-4 py-2.5 border border-gray-200 rounded-xl font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                    className="flex-1 px-4 py-2.5 border border-border rounded-xl font-medium text-foreground hover:bg-muted transition-colors"
                   >
                     Hủy
                   </button>
@@ -1542,7 +1543,7 @@ export function ProjectDetailPage() {
                       setShowUploadModal(false);
                       setUploadForm({ name: "", type: "pdf", size: "", description: "" });
                     }}
-                    className="flex-1 px-4 py-2.5 bg-gradient-to-r from-teal-500 to-blue-600 text-white rounded-xl font-medium hover:shadow-lg transition-all"
+                    className="flex-1 px-4 py-2.5 gradient-blue text-white rounded-xl font-medium hover:shadow-playful-sm transition-all border-bold"
                   >
                     Upload
                   </button>

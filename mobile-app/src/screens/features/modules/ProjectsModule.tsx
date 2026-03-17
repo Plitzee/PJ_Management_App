@@ -1,44 +1,59 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Alert, Modal, Pressable, Text, TextInput, View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { colors } from '@/theme/colors';
 import { sectionStyles } from '@/screens/features/shared';
-
-type ProjectStatus = 'planning' | 'active' | 'on_hold' | 'completed';
-
-type ProjectItem = {
-  name: string;
-  progress: number;
-  status: ProjectStatus;
-  manager: string;
-  deadline?: string;
-};
+import { RootStackParamList } from '@/navigation/types';
+import { ProjectStatus, useProjectStore } from '@/store/projectStore';
+import { useAuthStore } from '@/store/authStore';
 
 export function ProjectsModule() {
+  const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const projects = useProjectStore((state) => state.projects);
+  const initialized = useProjectStore((state) => state.initialized);
+  const initializeProjects = useProjectStore((state) => state.initializeProjects);
+  const createProject = useProjectStore((state) => state.createProject);
+  const user = useAuthStore((state) => state.user);
+  const isAdmin = user?.role === 'admin';
+
+  useEffect(() => {
+    void initializeProjects();
+  }, [initializeProjects]);
+
   const [openCreate, setOpenCreate] = useState(false);
   const [search, setSearch] = useState('');
   const [viewMode, setViewMode] = useState<'card' | 'list'>('card');
+  const [sortBy, setSortBy] = useState<'progress_desc' | 'progress_asc' | 'name_asc'>('progress_desc');
   const [status, setStatus] = useState<'all' | ProjectStatus>('all');
   const [projectName, setProjectName] = useState('');
   const [projectDeadline, setProjectDeadline] = useState('');
   const [projectManager, setProjectManager] = useState('');
   const [projectStatus, setProjectStatus] = useState<ProjectStatus>('planning');
-  const [projects, setProjects] = useState<ProjectItem[]>([
-    { name: 'Website Redesign', progress: 75, status: 'active', manager: 'Trần Thị B' },
-    { name: 'Mobile App v2.0', progress: 45, status: 'active', manager: 'Nguyễn Văn A' },
-    { name: 'API Integration', progress: 90, status: 'completed', manager: 'Phạm Thị D' },
-    { name: 'Data Migration', progress: 25, status: 'planning', manager: 'Lê Văn C' },
-    { name: 'CRM Rollout', progress: 52, status: 'on_hold', manager: 'Đỗ Thị F' }
-  ]);
+
   const filtered = projects.filter((project) => {
     const byStatus = status === 'all' ? true : project.status === status;
     const bySearch = project.name.toLowerCase().includes(search.toLowerCase()) || project.manager.toLowerCase().includes(search.toLowerCase());
     return byStatus && bySearch;
+  }).sort((a, b) => {
+    if (sortBy === 'progress_desc') return b.progress - a.progress;
+    if (sortBy === 'progress_asc') return a.progress - b.progress;
+    return a.name.localeCompare(b.name, 'vi');
   });
   const stats = {
     total: projects.length,
     active: projects.filter((project) => project.status === 'active').length,
     completed: projects.filter((project) => project.status === 'completed').length
   };
+
+  if (!initialized) {
+    return (
+      <View style={sectionStyles.card}>
+        <Text style={sectionStyles.title}>Quản lý dự án</Text>
+        <Text style={sectionStyles.itemMeta}>Đang đồng bộ dữ liệu dự án...</Text>
+      </View>
+    );
+  }
 
   return (
     <View style={sectionStyles.card}>
@@ -69,6 +84,17 @@ export function ProjectsModule() {
         ))}
       </View>
       <View style={sectionStyles.row}>
+        {([
+          { key: 'progress_desc', label: 'Tiến độ ↓' },
+          { key: 'progress_asc', label: 'Tiến độ ↑' },
+          { key: 'name_asc', label: 'A-Z' }
+        ] as const).map((option) => (
+          <Pressable key={option.key} style={[sectionStyles.chip, sortBy === option.key && sectionStyles.chipActive]} onPress={() => setSortBy(option.key)}>
+            <Text style={[sectionStyles.chipText, sortBy === option.key && sectionStyles.chipTextActive]}>{option.label}</Text>
+          </Pressable>
+        ))}
+      </View>
+      <View style={sectionStyles.row}>
         {(['all', 'planning', 'active', 'on_hold', 'completed'] as const).map((itemStatus) => (
           <Pressable key={itemStatus} style={[sectionStyles.chip, status === itemStatus && sectionStyles.chipActive]} onPress={() => setStatus(itemStatus)}>
             <Text style={[sectionStyles.chipText, status === itemStatus && sectionStyles.chipTextActive]}>{itemStatus}</Text>
@@ -82,7 +108,7 @@ export function ProjectsModule() {
         </View>
       ) : (
         filtered.map((project) => (
-          <View key={project.name} style={sectionStyles.item}>
+          <Pressable key={project.id} style={sectionStyles.item} onPress={() => navigation.navigate('ProjectDetail', { projectId: project.id })}>
             <Text style={sectionStyles.itemTitle}>{project.name}</Text>
             <Text style={sectionStyles.itemMeta}>Manager: {project.manager} · {project.status}</Text>
             {viewMode === 'card' ? (
@@ -95,12 +121,19 @@ export function ProjectsModule() {
             ) : (
               <Text style={sectionStyles.itemMeta}>Tiến độ hiện tại {project.progress}%</Text>
             )}
-          </View>
+            <Text style={sectionStyles.itemMeta}>Nhấn để xem chi tiết dự án</Text>
+          </Pressable>
         ))
       )}
-      <Pressable style={sectionStyles.buttonPrimary} onPress={() => setOpenCreate(true)}>
-        <Text style={sectionStyles.buttonText}>Tạo dự án mới</Text>
-      </Pressable>
+      {isAdmin ? (
+        <Pressable style={sectionStyles.buttonPrimary} onPress={() => setOpenCreate(true)}>
+          <Text style={sectionStyles.buttonText}>Tạo dự án mới</Text>
+        </Pressable>
+      ) : (
+        <View style={sectionStyles.item}>
+          <Text style={sectionStyles.itemMeta}>Bạn đang ở vai trò nhân viên: chỉ được xem danh sách và theo dõi tiến độ dự án.</Text>
+        </View>
+      )}
 
       <Modal visible={openCreate} transparent animationType="fade" onRequestClose={() => setOpenCreate(false)}>
         <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.55)', justifyContent: 'center', padding: 18 }}>
@@ -124,22 +157,29 @@ export function ProjectsModule() {
                     Alert.alert('Thiếu thông tin', 'Vui lòng nhập tên dự án, quản lý và deadline.');
                     return;
                   }
-                  setProjects((prev) => [
-                    {
-                      name: projectName.trim(),
-                      progress: 0,
-                      status: projectStatus,
-                      manager: projectManager.trim(),
-                      deadline: projectDeadline.trim()
-                    },
-                    ...prev
-                  ]);
+                    void createProject(
+                      {
+                        name: user?.name ?? 'Unknown',
+                        role: user?.role ?? 'user'
+                      },
+                      {
+                      name: projectName,
+                      manager: projectManager,
+                      deadline: projectDeadline,
+                      status: projectStatus
+                      }
+                    ).then((result) => {
+                      if (!result.ok) {
+                        Alert.alert('Không thể tạo dự án', result.reason ?? 'Đã xảy ra lỗi.');
+                        return;
+                      }
                   setOpenCreate(false);
                   setProjectName('');
                   setProjectDeadline('');
                   setProjectManager('');
                   setProjectStatus('planning');
                   Alert.alert('Đã tạo', 'Dự án mới đã được thêm vào danh sách.');
+                    });
                 }}
               >
                 <Text style={sectionStyles.buttonText}>Tạo</Text>

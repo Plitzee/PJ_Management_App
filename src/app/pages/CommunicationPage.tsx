@@ -125,77 +125,75 @@ export function CommunicationPage() {
   const handleSendMessage = () => {
     if (messageInput.trim()) {
       setMessageInput("");
-      // Handle sending message
     }
   };
 
   return (
     <div className="max-w-7xl mx-auto h-[calc(100vh-120px)] min-h-[560px]">
-      <div className="bg-white rounded-2xl shadow-xl border border-gray-200 h-full flex overflow-hidden">
-        {/* Sidebar - Chat List */}
-        <div className="hidden md:flex w-80 border-r border-gray-200 flex-col">
-          {/* Search */}
-          <div className="p-4 border-b border-gray-200">
+      <div className="bg-card rounded-2xl shadow-playful border-bold h-full flex overflow-hidden">
+        <div className="hidden md:flex w-80 border-r border-border flex-col">
+          <div className="p-4 border-b border-border">
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
               <input
                 type="text"
                 placeholder="Tìm kiếm cuộc trò chuyện..."
-                className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                className="w-full pl-10 pr-4 py-2 border border-border rounded-lg focus:ring-2 focus:ring-primary/30 focus:border-primary bg-input-background text-foreground"
               />
             </div>
           </div>
 
-          {/* Chat Tabs */}
-          <div className="flex border-b border-gray-200">
-            <button className="flex-1 px-4 py-3 text-sm font-medium text-teal-600 border-b-2 border-teal-600">
+          <div className="flex border-b border-border">
+            <button className="flex-1 px-4 py-3 text-sm font-bold text-primary border-b-2 border-primary bg-primary/5">
               Tất cả
             </button>
-            <button className="flex-1 px-4 py-3 text-sm font-medium text-gray-600 hover:bg-gray-50">
+            <button className="flex-1 px-4 py-3 text-sm font-medium text-muted-foreground hover:bg-muted">
               Chưa đọc
-              <span className="ml-2 px-2 py-0.5 text-xs bg-red-100 text-red-600 rounded-full">4</span>
+              <span className="ml-2 px-2 py-0.5 text-xs bg-destructive/15 text-destructive rounded-full">4</span>
             </button>
           </div>
 
-          {/* Chat List */}
           <div className="flex-1 overflow-y-auto">
             {chats.map((chat) => {
               const Icon = chatTypeIcons[chat.type];
               return (
                 <motion.div
                   key={chat.id}
-                  whileHover={{ x: 4 }}
+                  whileHover={{ x: 2 }}
                   onClick={() => setSelectedChat(chat.id)}
-                  className={`p-4 border-b border-gray-100 cursor-pointer transition-colors ${
-                    selectedChat === chat.id ? "bg-teal-50 border-l-4 border-l-teal-600" : "hover:bg-gray-50"
+                  className={`p-4 border-b border-border cursor-pointer transition-colors ${
+                    selectedChat === chat.id ? "bg-primary/10 border-l-4 border-l-primary" : "hover:bg-muted/40"
                   }`}
                 >
                   <div className="flex items-start gap-3">
                     <div className="relative">
-                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-white font-semibold ${
-                        chat.type === "announcement" ? "bg-gradient-to-br from-orange-400 to-red-500" :
-                        chat.type === "department" ? "bg-gradient-to-br from-blue-400 to-purple-500" :
-                        chat.type === "project" ? "bg-gradient-to-br from-teal-400 to-green-500" :
-                        "bg-gradient-to-br from-pink-400 to-purple-500"
-                      }`}>
+                      <div
+                        className={`w-12 h-12 rounded-xl flex items-center justify-center text-white font-semibold ${
+                          chat.type === "announcement"
+                            ? "bg-gradient-to-br from-orange-400 to-red-500"
+                            : chat.type === "department"
+                              ? "bg-gradient-to-br from-blue-400 to-purple-500"
+                              : chat.type === "project"
+                                ? "bg-gradient-to-br from-teal-400 to-green-500"
+                                : "bg-gradient-to-br from-pink-400 to-purple-500"
+                        }`}
+                      >
                         {chat.avatar}
                       </div>
-                      {chat.online && (
-                        <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
-                      )}
+                      {chat.online && <div className="absolute bottom-0 right-0 w-3 h-3 bg-success rounded-full border-2 border-card"></div>}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between mb-1">
                         <div className="flex items-center gap-2">
-                          <Icon className="w-4 h-4 text-gray-400" />
-                          <h3 className="font-semibold text-gray-900 truncate">{chat.name}</h3>
+                          <Icon className="w-4 h-4 text-muted-foreground" />
+                          <h3 className="font-semibold text-foreground truncate">{chat.name}</h3>
                         </div>
-                        <span className="text-xs text-gray-500 flex-shrink-0">{chat.timestamp}</span>
+                        <span className="text-xs text-muted-foreground flex-shrink-0">{chat.timestamp}</span>
                       </div>
-                      <p className="text-sm text-gray-600 truncate">{chat.lastMessage}</p>
+                      <p className="text-sm text-muted-foreground truncate">{chat.lastMessage}</p>
                     </div>
                     {chat.unread > 0 && (
-                      <div className="w-6 h-6 bg-red-500 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
+                      <div className="w-6 h-6 bg-destructive rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
                         {chat.unread}
                       </div>
                     )}
@@ -206,34 +204,31 @@ export function CommunicationPage() {
           </div>
         </div>
 
-        {/* Main Chat Area */}
         <div className="flex-1 flex flex-col">
-          {/* Chat Header */}
-          <div className="p-3 sm:p-4 border-b border-gray-200 flex items-center justify-between bg-white">
+          <div className="p-3 sm:p-4 border-b border-border flex items-center justify-between bg-card">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 bg-gradient-to-br from-blue-400 to-purple-500 rounded-xl flex items-center justify-center text-white font-semibold">
                 KT
               </div>
               <div>
-                <h2 className="font-bold text-gray-900 text-sm sm:text-base">Phòng Kỹ Thuật</h2>
-                <p className="text-xs sm:text-sm text-gray-600">12 thành viên · 8 đang online</p>
+                <h2 className="font-bold text-foreground text-sm sm:text-base">Phòng Kỹ Thuật</h2>
+                <p className="text-xs sm:text-sm text-muted-foreground">12 thành viên · 8 đang online</p>
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <button className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-                <Phone className="w-5 h-5 text-gray-600" />
+              <button className="p-2 hover:bg-muted rounded-lg transition-colors">
+                <Phone className="w-5 h-5 text-muted-foreground" />
               </button>
-              <button className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-                <Video className="w-5 h-5 text-gray-600" />
+              <button className="p-2 hover:bg-muted rounded-lg transition-colors">
+                <Video className="w-5 h-5 text-muted-foreground" />
               </button>
-              <button className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-                <MoreVertical className="w-5 h-5 text-gray-600" />
+              <button className="p-2 hover:bg-muted rounded-lg transition-colors">
+                <MoreVertical className="w-5 h-5 text-muted-foreground" />
               </button>
             </div>
           </div>
 
-          {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-3 sm:p-6 space-y-4 bg-gray-50">
+          <div className="flex-1 overflow-y-auto p-3 sm:p-6 space-y-4 bg-muted/30">
             {messages.map((message) => (
               <motion.div
                 key={message.id}
@@ -248,32 +243,25 @@ export function CommunicationPage() {
                     </div>
                   )}
                   <div>
-                    {!message.isMe && (
-                      <p className="text-xs font-medium text-gray-700 mb-1">{message.sender}</p>
-                    )}
+                    {!message.isMe && <p className="text-xs font-medium text-foreground mb-1">{message.sender}</p>}
                     <div
                       className={`px-4 py-3 rounded-2xl ${
-                        message.isMe
-                          ? "bg-gradient-to-r from-teal-500 to-blue-600 text-white"
-                          : "bg-white text-gray-900 border border-gray-200"
+                        message.isMe ? "gradient-blue text-white" : "bg-card text-foreground border border-border"
                       }`}
                     >
                       <p className="text-sm">{message.content}</p>
                     </div>
-                    <p className={`text-xs text-gray-500 mt-1 ${message.isMe ? "text-right" : ""}`}>
-                      {message.timestamp}
-                    </p>
+                    <p className={`text-xs text-muted-foreground mt-1 ${message.isMe ? "text-right" : ""}`}>{message.timestamp}</p>
                   </div>
                 </div>
               </motion.div>
             ))}
           </div>
 
-          {/* Message Input */}
-          <div className="p-3 sm:p-4 border-t border-gray-200 bg-white">
+          <div className="p-3 sm:p-4 border-t border-border bg-card">
             <div className="flex items-end gap-2 sm:gap-3">
-              <button className="p-2 hover:bg-gray-100 rounded-lg transition-colors">
-                <Paperclip className="w-5 h-5 text-gray-600" />
+              <button className="p-2 hover:bg-muted rounded-lg transition-colors">
+                <Paperclip className="w-5 h-5 text-muted-foreground" />
               </button>
               <div className="flex-1 relative">
                 <textarea
@@ -286,52 +274,46 @@ export function CommunicationPage() {
                     }
                   }}
                   placeholder="Nhập tin nhắn... (Enter để gửi, Shift+Enter để xuống dòng)"
-                  className="w-full px-4 py-3 pr-12 border border-gray-300 rounded-xl resize-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+                  className="w-full px-4 py-3 pr-12 border border-border rounded-xl resize-none focus:ring-2 focus:ring-primary/30 focus:border-primary bg-input-background text-foreground"
                   rows={1}
                 />
-                <button className="absolute right-3 bottom-3 p-1 hover:bg-gray-100 rounded-lg transition-colors">
-                  <Smile className="w-5 h-5 text-gray-600" />
+                <button className="absolute right-3 bottom-3 p-1 hover:bg-muted rounded-lg transition-colors">
+                  <Smile className="w-5 h-5 text-muted-foreground" />
                 </button>
               </div>
-              <button
-                onClick={handleSendMessage}
-                className="p-3 bg-gradient-to-r from-teal-500 to-blue-600 text-white rounded-xl hover:shadow-lg transition-all"
-              >
+              <button onClick={handleSendMessage} className="p-3 gradient-blue text-white rounded-xl hover:shadow-playful-sm transition-all border-bold">
                 <Send className="w-5 h-5" />
               </button>
             </div>
           </div>
         </div>
 
-        {/* Right Sidebar - Chat Info (Optional) */}
-        <div className="w-64 border-l border-gray-200 p-4 hidden xl:block">
-          <h3 className="font-bold text-gray-900 mb-4">Thông tin nhóm</h3>
-          
+        <div className="w-64 border-l border-border p-4 hidden xl:block">
+          <h3 className="font-bold text-foreground mb-4">Thông tin nhóm</h3>
+
           <div className="space-y-4">
             <div>
-              <p className="text-sm font-medium text-gray-700 mb-2">Thành viên (12)</p>
+              <p className="text-sm font-medium text-foreground mb-2">Thành viên (12)</p>
               <div className="space-y-2">
                 {["Phạm Thị D", "Hoàng Văn E", "Nguyễn Văn F"].map((member, i) => (
                   <div key={i} className="flex items-center gap-2">
                     <div className="w-8 h-8 bg-gradient-to-br from-teal-400 to-blue-500 rounded-full flex items-center justify-center text-white text-xs font-semibold">
                       {member[0]}
                     </div>
-                    <span className="text-sm text-gray-700">{member}</span>
-                    <div className="ml-auto w-2 h-2 bg-green-500 rounded-full"></div>
+                    <span className="text-sm text-foreground">{member}</span>
+                    <div className="ml-auto w-2 h-2 bg-success rounded-full"></div>
                   </div>
                 ))}
-                <button className="text-sm text-teal-600 hover:text-teal-700 font-medium">
-                  Xem tất cả →
-                </button>
+                <button className="text-sm text-primary hover:text-primary/80 font-medium">Xem tất cả →</button>
               </div>
             </div>
 
-            <div className="pt-4 border-t border-gray-200">
-              <p className="text-sm font-medium text-gray-700 mb-2">File đã chia sẻ</p>
+            <div className="pt-4 border-t border-border">
+              <p className="text-sm font-medium text-foreground mb-2">File đã chia sẻ</p>
               <div className="space-y-2">
-                <div className="p-2 rounded-lg border border-gray-200 hover:bg-gray-50 cursor-pointer">
-                  <p className="text-sm font-medium text-gray-900 truncate">design_final.fig</p>
-                  <p className="text-xs text-gray-500">2.4 MB · Hôm qua</p>
+                <div className="p-2 rounded-lg border border-border hover:bg-muted cursor-pointer">
+                  <p className="text-sm font-medium text-foreground truncate">design_final.fig</p>
+                  <p className="text-xs text-muted-foreground">2.4 MB · Hôm qua</p>
                 </div>
               </div>
             </div>

@@ -4,6 +4,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { RootStackParamList } from '@/navigation/types';
 import { MainTabs } from '@/navigation/MainTabs';
 import { DetailScreen } from '@/screens/DetailScreen';
+import { ProjectDetailScreen } from '@/screens/ProjectDetailScreen';
 import { FeatureScreen } from '@/screens/FeatureScreen';
 import { SplashScreen } from '@/screens/SplashScreen';
 import { AuthStack } from '@/navigation/AuthStack';
@@ -62,6 +63,16 @@ export function AppNavigator() {
             component={FeatureScreen}
             options={({ route }) => ({
               title: featureRegistry[route.params.feature].title,
+              headerStyle: { backgroundColor: colors.surface },
+              headerTintColor: colors.text,
+              headerShadowVisible: true
+            })}
+          />
+          <RootStack.Screen
+            name="ProjectDetail"
+            component={ProjectDetailScreen}
+            options={() => ({
+              title: 'Chi tiết dự án',
               headerStyle: { backgroundColor: colors.surface },
               headerTintColor: colors.text,
               headerShadowVisible: true

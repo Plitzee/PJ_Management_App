@@ -63,26 +63,26 @@ export function EmployeeReportsPage() {
   > = {
     pending: {
       label: "Chờ duyệt",
-      color: "text-orange-700",
-      bg: "bg-orange-100",
+      color: "text-warning",
+      bg: "bg-warning/15",
       icon: Clock,
     },
     reviewed: {
       label: "Đã xem",
-      color: "text-blue-700",
-      bg: "bg-blue-100",
+      color: "text-info",
+      bg: "bg-info/15",
       icon: Eye,
     },
     approved: {
       label: "Đã duyệt",
-      color: "text-green-700",
-      bg: "bg-green-100",
+      color: "text-success",
+      bg: "bg-success/15",
       icon: CheckCircle2,
     },
     needs_revision: {
       label: "Cần chỉnh sửa",
-      color: "text-red-700",
-      bg: "bg-red-100",
+      color: "text-destructive",
+      bg: "bg-destructive/15",
       icon: AlertCircle,
     },
   };
@@ -122,20 +122,18 @@ export function EmployeeReportsPage() {
 
   return (
     <div className="max-w-6xl mx-auto">
-      {/* Header */}
       <div className="mb-6 sm:mb-8">
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2 flex items-center gap-2 sm:gap-3">
-          <FileText className="w-6 h-6 sm:w-8 sm:h-8 text-teal-600" />
+        <h1 className="text-2xl sm:text-3xl font-black text-foreground mb-2 flex items-center gap-2 sm:gap-3 tracking-tight">
+          <FileText className="w-6 h-6 sm:w-8 sm:h-8 text-primary" />
           {isManager ? "Báo cáo từ nhân viên" : "Báo cáo của tôi"}
         </h1>
-        <p className="text-gray-600 text-sm sm:text-base">
+        <p className="text-muted-foreground text-sm sm:text-base">
           {isManager
             ? "Xem và phản hồi báo cáo từ nhân viên"
             : "Gửi báo cáo công việc cho quản lý"}
         </p>
       </div>
 
-      {/* Action Bar */}
       <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
         <div className="flex gap-2 overflow-x-auto pb-1 w-full sm:w-auto">
           {(["all", "pending", "reviewed", "approved", "needs_revision"] as FilterType[]).map(
@@ -143,10 +141,10 @@ export function EmployeeReportsPage() {
               <button
                 key={f}
                 onClick={() => setFilter(f)}
-                className={`px-4 py-2 rounded-lg font-medium text-sm transition-all whitespace-nowrap ${
+                className={`px-4 py-2 rounded-lg font-medium text-sm transition-all whitespace-nowrap border ${
                   filter === f
-                    ? "bg-teal-100 text-teal-700 border-2 border-teal-300"
-                    : "bg-white text-gray-600 border border-gray-200 hover:bg-gray-50"
+                    ? "bg-primary/10 text-primary border-primary/30"
+                    : "bg-card text-muted-foreground border-border hover:bg-muted"
                 }`}
               >
                 {f === "all"
@@ -162,7 +160,7 @@ export function EmployeeReportsPage() {
         {!isManager && (
           <button
             onClick={() => setShowCreateModal(true)}
-            className="px-4 sm:px-6 py-2.5 sm:py-3 bg-gradient-to-r from-teal-500 to-blue-600 text-white rounded-xl hover:shadow-lg transition-all font-medium flex items-center gap-2 text-sm sm:text-base"
+            className="px-4 sm:px-6 py-2.5 sm:py-3 gradient-blue text-white rounded-xl hover:shadow-playful-sm transition-all font-medium flex items-center gap-2 text-sm sm:text-base border-bold"
           >
             <Plus className="w-5 h-5" />
             Tạo báo cáo mới
@@ -170,16 +168,15 @@ export function EmployeeReportsPage() {
         )}
       </div>
 
-      {/* Reports Grid */}
       {filteredReports.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-gray-200 p-8 sm:p-16 text-center">
-          <div className="w-20 h-20 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <FileText className="w-10 h-10 text-gray-300" />
+          <div className="bg-card rounded-2xl border border-border p-8 sm:p-16 text-center shadow-playful-sm">
+          <div className="w-20 h-20 bg-muted rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <FileText className="w-10 h-10 text-muted-foreground/40" />
           </div>
-          <h3 className="text-lg font-semibold text-gray-700 mb-2">
+          <h3 className="text-lg font-semibold text-foreground mb-2">
             Chưa có báo cáo
           </h3>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-muted-foreground">
             {isManager
               ? "Chưa có báo cáo nào từ nhân viên"
               : "Bạn chưa gửi báo cáo nào. Tạo báo cáo đầu tiên ngay!"}
@@ -200,13 +197,13 @@ export function EmployeeReportsPage() {
                 key={report.id}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="bg-white rounded-xl border border-gray-200 p-5 hover:border-teal-300 hover:shadow-lg transition-all cursor-pointer"
+                className="bg-card rounded-xl border border-border p-5 hover:border-primary/40 hover:shadow-playful-sm transition-all cursor-pointer"
                 onClick={() => setSelectedReport(report.id)}
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-2">
-                      <h3 className="font-bold text-gray-900 text-lg">
+                      <h3 className="font-bold text-foreground text-lg">
                         {report.title}
                       </h3>
                       <span
@@ -216,17 +213,17 @@ export function EmployeeReportsPage() {
                         {config.label}
                       </span>
                       {project && (
-                        <span className="px-3 py-1 bg-gray-100 text-gray-600 rounded-full text-xs font-medium">
+                        <span className="px-3 py-1 bg-muted text-muted-foreground rounded-full text-xs font-medium">
                           {project.name}
                         </span>
                       )}
                     </div>
 
-                    <p className="text-sm text-gray-600 line-clamp-2 mb-3">
+                    <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
                       {report.content}
                     </p>
 
-                    <div className="flex items-center gap-4 text-xs text-gray-500">
+                    <div className="flex items-center gap-4 text-xs text-muted-foreground">
                       <div className="flex items-center gap-1.5">
                         <User className="w-3.5 h-3.5" />
                         <span>
@@ -243,7 +240,7 @@ export function EmployeeReportsPage() {
                       {report.reviewedAt && (
                         <>
                           <span>•</span>
-                          <span className="text-teal-600 font-medium">
+                          <span className="text-primary font-medium">
                             Đã xem: {new Date(report.reviewedAt).toLocaleDateString("vi-VN")}
                           </span>
                         </>
@@ -251,12 +248,12 @@ export function EmployeeReportsPage() {
                     </div>
 
                     {report.feedback && (
-                      <div className="mt-3 p-3 bg-blue-50 border border-blue-200 rounded-lg">
-                        <p className="text-xs font-semibold text-blue-700 mb-1 flex items-center gap-1.5">
+                      <div className="mt-3 p-3 bg-info/10 border border-info/30 rounded-lg">
+                        <p className="text-xs font-semibold text-info mb-1 flex items-center gap-1.5">
                           <MessageSquare className="w-3.5 h-3.5" />
                           Phản hồi từ quản lý:
                         </p>
-                        <p className="text-sm text-blue-900">{report.feedback}</p>
+                        <p className="text-sm text-foreground">{report.feedback}</p>
                       </div>
                     )}
                   </div>
@@ -267,7 +264,6 @@ export function EmployeeReportsPage() {
         </div>
       )}
 
-      {/* Create Report Modal */}
       <AnimatePresence>
         {showCreateModal && (
           <motion.div
@@ -282,9 +278,9 @@ export function EmployeeReportsPage() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden max-h-[90vh] overflow-y-auto"
+              className="bg-card rounded-2xl shadow-playful-lg max-w-2xl w-full overflow-hidden max-h-[90vh] overflow-y-auto border-bold"
             >
-              <div className="bg-gradient-to-r from-teal-500 to-blue-600 p-6 text-white">
+              <div className="gradient-blue p-6 text-white">
                 <h3 className="text-xl font-bold">Tạo báo cáo mới</h3>
                 <p className="text-white/80 text-sm mt-1">
                   Gửi báo cáo công việc cho quản lý
@@ -293,7 +289,7 @@ export function EmployeeReportsPage() {
 
               <div className="p-6 space-y-4">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label className="block text-sm font-semibold text-foreground mb-2">
                     Tiêu đề báo cáo *
                   </label>
                   <input
@@ -301,13 +297,13 @@ export function EmployeeReportsPage() {
                     value={form.title}
                     onChange={(e) => setForm({ ...form, title: e.target.value })}
                     placeholder="VD: Báo cáo tiến độ tuần 10"
-                    className="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none"
+                    className="w-full px-4 py-2.5 border border-border rounded-xl focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none bg-input-background text-foreground"
                   />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    <label className="block text-sm font-semibold text-foreground mb-2">
                       Gửi đến *
                     </label>
                     <select
@@ -315,7 +311,7 @@ export function EmployeeReportsPage() {
                       onChange={(e) =>
                         setForm({ ...form, recipientId: e.target.value })
                       }
-                      className="w-full px-4 py-2.5 border border-gray-200 rounded-xl bg-white focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none"
+                      className="w-full px-4 py-2.5 border border-border rounded-xl bg-input-background focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none text-foreground"
                     >
                       <option value="">Chọn quản lý...</option>
                       {managers.map((m) => (
@@ -327,7 +323,7 @@ export function EmployeeReportsPage() {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    <label className="block text-sm font-semibold text-foreground mb-2">
                       Dự án (optional)
                     </label>
                     <select
@@ -335,7 +331,7 @@ export function EmployeeReportsPage() {
                       onChange={(e) =>
                         setForm({ ...form, projectId: e.target.value })
                       }
-                      className="w-full px-4 py-2.5 border border-gray-200 rounded-xl bg-white focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none"
+                      className="w-full px-4 py-2.5 border border-border rounded-xl bg-input-background focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none text-foreground"
                     >
                       <option value="">Không thuộc dự án cụ thể</option>
                       {projects.map((p) => (
@@ -348,7 +344,7 @@ export function EmployeeReportsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  <label className="block text-sm font-semibold text-foreground mb-2">
                     Nội dung báo cáo *
                   </label>
                   <textarea
@@ -356,15 +352,15 @@ export function EmployeeReportsPage() {
                     onChange={(e) => setForm({ ...form, content: e.target.value })}
                     placeholder="Mô tả chi tiết về công việc đã làm, tiến độ, vấn đề gặp phải..."
                     rows={8}
-                    className="w-full px-4 py-2.5 border border-gray-200 rounded-xl resize-none focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none"
+                    className="w-full px-4 py-2.5 border border-border rounded-xl resize-none focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none bg-input-background text-foreground"
                   />
                 </div>
 
-                <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 flex items-start gap-2.5">
-                  <AlertCircle className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" />
-                  <div className="text-sm text-amber-800">
+                <div className="bg-warning/10 border border-warning/30 rounded-xl p-3 flex items-start gap-2.5">
+                  <AlertCircle className="w-5 h-5 text-warning flex-shrink-0 mt-0.5" />
+                  <div className="text-sm text-foreground">
                     <p className="font-medium">Lưu ý:</p>
-                    <p className="text-amber-700 mt-0.5">
+                    <p className="text-muted-foreground mt-0.5">
                       Báo cáo nên ngắn gọn, súc tích và tập trung vào kết quả công
                       việc.
                     </p>
@@ -382,13 +378,13 @@ export function EmployeeReportsPage() {
                         projectId: "",
                       });
                     }}
-                    className="flex-1 px-4 py-2.5 border border-gray-200 rounded-xl font-medium text-gray-700 hover:bg-gray-50 transition-colors"
+                    className="flex-1 px-4 py-2.5 border border-border rounded-xl font-medium text-foreground hover:bg-muted transition-colors"
                   >
                     Hủy
                   </button>
                   <button
                     onClick={handleCreateReport}
-                    className="flex-1 px-4 py-2.5 bg-gradient-to-r from-teal-500 to-blue-600 text-white rounded-xl font-medium hover:shadow-lg transition-all flex items-center justify-center gap-2"
+                    className="flex-1 px-4 py-2.5 gradient-blue text-white rounded-xl font-medium hover:shadow-playful-sm transition-all flex items-center justify-center gap-2 border-bold"
                   >
                     <Send className="w-4 h-4" />
                     Gửi báo cáo
@@ -400,7 +396,6 @@ export function EmployeeReportsPage() {
         )}
       </AnimatePresence>
 
-      {/* Report Detail Modal */}
       <AnimatePresence>
         {selectedReport && selectedReportData && (
           <motion.div
@@ -415,9 +410,9 @@ export function EmployeeReportsPage() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-white rounded-2xl shadow-2xl max-w-3xl w-full overflow-hidden max-h-[90vh] overflow-y-auto"
+              className="bg-card rounded-2xl shadow-playful-lg max-w-3xl w-full overflow-hidden max-h-[90vh] overflow-y-auto border-bold"
             >
-              <div className="bg-gradient-to-r from-teal-500 to-blue-600 p-6 text-white relative">
+              <div className="gradient-blue p-6 text-white relative">
                 <button
                   onClick={() => setSelectedReport(null)}
                   className="absolute top-4 right-4 p-2 bg-white/20 rounded-lg hover:bg-white/30 transition-colors"
@@ -469,25 +464,25 @@ export function EmployeeReportsPage() {
 
               <div className="p-6 space-y-6">
                 <div>
-                  <h4 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-3">
+                  <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">
                     Nội dung báo cáo
                   </h4>
-                  <div className="bg-gray-50 rounded-xl p-4 text-gray-700 leading-relaxed whitespace-pre-wrap">
+                  <div className="bg-muted/50 rounded-xl p-4 text-foreground leading-relaxed whitespace-pre-wrap">
                     {selectedReportData.content}
                   </div>
                 </div>
 
                 {selectedReportData.feedback && (
                   <div>
-                    <h4 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-3">
+                    <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-3">
                       Phản hồi từ quản lý
                     </h4>
-                    <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
-                      <p className="text-blue-900 leading-relaxed whitespace-pre-wrap">
+                    <div className="bg-info/10 border border-info/30 rounded-xl p-4">
+                      <p className="text-foreground leading-relaxed whitespace-pre-wrap">
                         {selectedReportData.feedback}
                       </p>
                       {selectedReportData.reviewedAt && (
-                        <p className="text-xs text-blue-600 mt-3">
+                        <p className="text-xs text-info mt-3">
                           Phản hồi lúc:{" "}
                           {new Date(
                             selectedReportData.reviewedAt
@@ -500,14 +495,14 @@ export function EmployeeReportsPage() {
 
                 {isManager && selectedReportData.status === "pending" && (
                   <div className="border-t pt-6">
-                    <h4 className="text-sm font-semibold text-gray-700 mb-3">
+                    <h4 className="text-sm font-semibold text-foreground mb-3">
                       Phản hồi báo cáo
                     </h4>
                     <textarea
                       id="feedback-input"
                       placeholder="Nhập phản hồi của bạn..."
                       rows={4}
-                      className="w-full px-4 py-2.5 border border-gray-200 rounded-xl resize-none focus:ring-2 focus:ring-teal-500 focus:border-transparent outline-none mb-3"
+                      className="w-full px-4 py-2.5 border border-border rounded-xl resize-none focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none mb-3 bg-input-background text-foreground"
                     />
                     <div className="flex flex-col sm:flex-row gap-2">
                       <button
@@ -547,7 +542,7 @@ export function EmployeeReportsPage() {
                           );
                           setSelectedReport(null);
                         }}
-                        className="flex-1 px-4 py-2.5 bg-red-500 text-white rounded-xl font-medium hover:bg-red-600 transition-colors flex items-center justify-center gap-2"
+                        className="flex-1 px-4 py-2.5 bg-destructive text-white rounded-xl font-medium hover:bg-destructive/90 transition-colors flex items-center justify-center gap-2"
                       >
                         <AlertCircle className="w-4 h-4" />
                         Yêu cầu chỉnh sửa
